@@ -1,0 +1,107 @@
+{
+  "walletLabel": "Saldo Utama DANA",
+  "saldoUtama": 1178725,
+  "tunaiLaci": 310000,
+  "transaksi": [
+    {
+      "id": 1797337059499,
+      "time": "2026-12-15T12:17:39.495Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 140000,
+      "admin": 10000,
+      "payMethod": "Tunai",
+      "customer": ""
+    },
+    {
+      "id": 1797336606995,
+      "time": "2026-12-15T12:10:06.977Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 50000,
+      "admin": 5000,
+      "payMethod": "Kasbon",
+      "customer": "matnor"
+    },
+    {
+      "id": 1797335680990,
+      "time": "2026-12-15T11:54:40.983Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 100000,
+      "admin": 5000,
+      "payMethod": "Kasbon",
+      "customer": "imam"
+    },
+    {
+      "id": 1797331495524,
+      "time": "2026-12-15T10:44:55.520Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 51000,
+      "admin": 4000,
+      "payMethod": "Tunai",
+      "customer": ""
+    },
+    {
+      "id": 1797330229819,
+      "time": "2026-12-15T10:23:49.786Z",
+      "type": "bayar_kasbon",
+      "dest": "Bayar Kasbon (ngah cit)",
+      "pokok": 105000,
+      "admin": 0,
+      "payMethod": "Cicilan Kasbon",
+      "customer": "ngah cit"
+    },
+    {
+      "id": 1797329004759,
+      "time": "2026-12-15T10:03:24.747Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 101000,
+      "admin": 4000,
+      "payMethod": "Kasbon",
+      "customer": "ngah cit"
+    },
+    {
+      "id": 1797328526302,
+      "time": "2026-12-15T09:55:26.289Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 100000,
+      "admin": 5000,
+      "payMethod": "Kasbon",
+      "customer": "Radit"
+    },
+    {
+      "id": 1797327720357,
+      "time": "2026-12-15T09:42:00.357Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 50000,
+      "admin": 5000,
+      "payMethod": "Kasbon",
+      "customer": "matnor"
+    },
+    {
+      "id": 1797327710679,
+      "time": "2026-12-15T09:41:50.679Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 30000,
+      "admin": 5000,
+      "payMethod": "Kasbon",
+      "customer": "rozi"
+    },
+    {
+      "id": 1797327695213,
+      "time": "2026-12-15T09:41:35.201Z",
+      "type": "topup",
+      "dest": "DANA",
+      "pokok": 200000,
+      "admin": 10000,
+      "payMethod": "Kasbon",
+      "customer": "temon"
+    }
+  ]
+}

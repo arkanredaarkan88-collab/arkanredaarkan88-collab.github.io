@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arkan-konter-v4';
+const CACHE_NAME = 'arkan-konter-v5';
 const ASSETS = [
   './',
   './index.html',

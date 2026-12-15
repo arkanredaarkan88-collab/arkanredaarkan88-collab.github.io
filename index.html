@@ -47,7 +47,7 @@
     .topbar {
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       color: #fff;
-      padding: calc(env(safe-area-inset-top, 24px) + 22px) 16px 24px;
+      padding: calc(env(safe-area-inset-top, 36px) + 36px) 16px 24px;
       border-bottom-left-radius: 22px;
       border-bottom-right-radius: 22px;
       position: relative;
@@ -703,6 +703,13 @@
 
   <!-- TAB 1: BERANDA -->
   <section id="tab-beranda" class="tab-view active">
+    <div id="emptyRestoreCard" class="card" style="display:none; background:#ecfdf5; border:1.5px solid #34d399;">
+      <div style="font-size:13.5px; font-weight:800; color:#065f46;">Data Backup Tersedia (15 Des 2026)</div>
+      <div style="font-size:12px; color:#047857; margin:4px 0 10px;">
+        Saldo Utama DANA <strong>Rp 1.178.725</strong>, Tunai Laci <strong>Rp 310.000</strong>, &amp; <strong>5 Kasbon Aktif (Rp 565.000)</strong> siap dipulihkan tanpa perlu upload file.
+      </div>
+      <button type="button" class="btn-primary-lg" style="width:100%; background:#059669;" onclick="restoreEmbeddedBackup()">Pulihkan Data Saya Sekarang (1 Klik)</button>
+    </div>
     <div class="card">
       <div class="saldo-header">
         <div>
@@ -716,7 +723,10 @@
       <div class="saldo-amount" id="displaySaldoUtama">Rp 0</div>
       <div class="laci-bar">
         <span class="laci-label">Tunai Laci:</span>
-        <button type="button" class="laci-val" id="displayTunaiLaci" onclick="openEditLaciModal()">Rp 0</button>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="laci-val" id="displayTunaiLaci" onclick="openEditLaciModal()">Rp 0</button>
+          <button type="button" class="btn-edit-sm" style="font-weight:700; color:var(--primary-dark);" onclick="openDataModal()">Data / Backup</button>
+        </div>
       </div>
     </div>
 
@@ -1063,13 +1073,14 @@ ngah cit bayar kasbon 105k"></textarea>
     <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
       Data tersimpan otomatis di penyimpanan lokal APK (LocalStorage &amp; IndexedDB) tanpa internet.
     </p>
+    <button type="button" class="btn-primary-lg" style="width:100%; margin-bottom:10px; background:#059669; font-size:13.5px;" onclick="restoreEmbeddedBackup()">Pulihkan Data Backup 15 Des (Rp 1.178.725)</button>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
       <button type="button" class="btn-primary-lg" style="font-size:13px; padding:11px 10px;" onclick="exportBackupJSON()">Unduh File .json</button>
       <button type="button" class="btn-edit-sm" style="font-size:13px; padding:11px 10px; font-weight:700;" onclick="copyBackupJSONText()">Salin Teks Backup</button>
     </div>
     <div class="form-group">
       <label class="form-label">Cara 1: Pulihkan dari File Backup (.json)</label>
-      <input type="file" id="importFileInput" accept=".json,application/json,text/plain,*/*" class="form-control" onchange="importBackupJSON(event)" />
+      <input type="file" id="importFileInput" class="form-control" onclick="this.value=null" onchange="importBackupJSON(event)" />
     </div>
     <div class="form-group" style="margin-bottom:0;">
       <label class="form-label">Cara 2: Tempel Teks JSON (Jika Pilih File tidak merespons di APK)</label>
@@ -1094,6 +1105,19 @@ ngah cit bayar kasbon 105k"></textarea>
   let selectedDest = 'DANA';
   let selectedPayMethod = 'Tunai';
   let lastAiParsed = [];
+
+  const EMBEDDED_BACKUP = {"walletLabel":"Saldo Utama DANA","saldoUtama":1178725,"tunaiLaci":310000,"transaksi":[{"id":1797337059499,"time":"2026-12-15T12:17:39.495Z","type":"topup","dest":"DANA","pokok":140000,"admin":10000,"payMethod":"Tunai","customer":""},{"id":1797336606995,"time":"2026-12-15T12:10:06.977Z","type":"topup","dest":"DANA","pokok":50000,"admin":5000,"payMethod":"Kasbon","customer":"matnor"},{"id":1797335680990,"time":"2026-12-15T11:54:40.983Z","type":"topup","dest":"DANA","pokok":100000,"admin":5000,"payMethod":"Kasbon","customer":"imam"},{"id":1797331495524,"time":"2026-12-15T10:44:55.520Z","type":"topup","dest":"DANA","pokok":51000,"admin":4000,"payMethod":"Tunai","customer":""},{"id":1797330229819,"time":"2026-12-15T10:23:49.786Z","type":"bayar_kasbon","dest":"Bayar Kasbon (ngah cit)","pokok":105000,"admin":0,"payMethod":"Cicilan Kasbon","customer":"ngah cit"},{"id":1797329004759,"time":"2026-12-15T10:03:24.747Z","type":"topup","dest":"DANA","pokok":101000,"admin":4000,"payMethod":"Kasbon","customer":"ngah cit"},{"id":1797328526302,"time":"2026-12-15T09:55:26.289Z","type":"topup","dest":"DANA","pokok":100000,"admin":5000,"payMethod":"Kasbon","customer":"Radit"},{"id":1797327720357,"time":"2026-12-15T09:42:00.357Z","type":"topup","dest":"DANA","pokok":50000,"admin":5000,"payMethod":"Kasbon","customer":"matnor"},{"id":1797327710679,"time":"2026-12-15T09:41:50.679Z","type":"topup","dest":"DANA","pokok":30000,"admin":5000,"payMethod":"Kasbon","customer":"rozi"},{"id":1797327695213,"time":"2026-12-15T09:41:35.201Z","type":"topup","dest":"DANA","pokok":200000,"admin":10000,"payMethod":"Kasbon","customer":"temon"}]};
+
+  function restoreEmbeddedBackup() {
+    if (state.transaksi.length > 0 && !confirm('Timpa data saat ini dengan backup 15 Des (Saldo DANA Rp 1.178.725)?')) {
+      return;
+    }
+    state = JSON.parse(JSON.stringify(EMBEDDED_BACKUP));
+    saveState();
+    renderAll();
+    closeModal('modalData');
+    showToast('Berhasil! Saldo DANA Rp 1.178.725 & 5 kasbon dipulihkan.');
+  }
 
   function rp(num) {
     const n = Math.round(Number(num) || 0);
@@ -1796,15 +1820,36 @@ ngah cit bayar kasbon 105k"></textarea>
     showToast('Laporan tutup toko berhasil disalin!');
   }
 
-  function exportBackupJSON() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `backup-arkan-konter-${new Date().toISOString().slice(0,10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('File backup JSON diunduh');
+  async function exportBackupJSON() {
+    const jsonStr = JSON.stringify(state, null, 2);
+    const fileName = `backup-arkan-konter-${new Date().toISOString().slice(0,10)}.json`;
+
+    // 1. Coba download standar via Data URI (lebih stabil di Android WebView/Chrome dibanding blob:)
+    try {
+      const dataUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonStr);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (e) {}
+
+    // 2. Jika di dalam APK Android (TWA/WebView), buka menu Bagikan/Simpan HP jika didukung
+    try {
+      const file = new File([jsonStr], fileName, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'Backup Arkan Konter',
+          text: 'File backup data kasir Arkan Konter'
+        });
+        showToast('Backup JSON berhasil disimpan/dibagikan!');
+        return;
+      }
+    } catch (e) {}
+
+    showToast('File backup JSON diunduh (' + fileName + ')');
   }
 
   function copyBackupJSONText() {
@@ -1983,6 +2028,12 @@ ngah cit bayar kasbon 105k"></textarea>
 
   function renderAll() {
     updateHeaderAndRestock();
+
+    const emptyCard = document.getElementById('emptyRestoreCard');
+    if (emptyCard) {
+      const isEmpty = (Number(state.saldoUtama) === 0 && Number(state.tunaiLaci) === 0 && state.transaksi.length === 0);
+      emptyCard.style.display = isEmpty ? 'block' : 'none';
+    }
 
     document.getElementById('mainWalletLabel').textContent = state.walletLabel;
     document.getElementById('displaySaldoUtama').textContent = rp(state.saldoUtama);

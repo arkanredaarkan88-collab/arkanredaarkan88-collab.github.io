@@ -12,4 +12,3 @@ Aplikasi kasir & pembukuan **Arkan Konter** versi pembaruan:
 1. Upload semua isi folder ZIP ini (`index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`) ke repository GitHub Pages kamu (`arkanredaarkan88-collab.github.io`).
 2. Buka link GitHub Pages di browser HP untuk memastikan tampilan sudah muncul dan berstatus **Offline Ready**.
 3. Jika ingin dijadikan APK Android baru, masukkan link GitHub Pages ke **PWABuilder.com** lalu unduh paket Android APK-nya.
-4. 
