@@ -44,7 +44,6 @@
       padding-bottom: 86px;
     }
 
-    /* Header */
     .topbar {
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       color: #fff;
@@ -123,7 +122,6 @@
       padding: 0 14px;
     }
 
-    /* Restock Banner */
     .restock-banner {
       margin-top: -12px;
       background: #fefce8;
@@ -159,7 +157,6 @@
       white-space: nowrap;
     }
 
-    /* Main Balance Card */
     .card {
       background: var(--card);
       border-radius: var(--radius);
@@ -236,7 +233,6 @@
       border: none;
     }
 
-    /* 3 KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -266,7 +262,6 @@
       margin-top: 4px;
     }
 
-    /* Action Buttons */
     .action-grid {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
@@ -297,7 +292,6 @@
       cursor: pointer;
     }
 
-    /* AI Assistant Card */
     .ai-card {
       background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
       border: 1px solid #c4b5fd;
@@ -367,7 +361,6 @@
       white-space: nowrap;
     }
 
-    /* Transaction List */
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -467,11 +460,9 @@
       color: var(--muted);
     }
 
-    /* Tabs */
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -514,7 +505,6 @@
       background: #ef4444;
     }
 
-    /* Forms & Inputs */
     .form-group {
       margin-bottom: 12px;
     }
@@ -599,7 +589,6 @@
 
     .calc-row:last-child { margin-bottom: 0; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -690,8 +679,8 @@
         <span id="offlineStatus">Offline Ready</span>
       </div>
       <div class="top-actions">
-        <button class="btn-top btn-top-white" onclick="openDepositModal()">+ Deposit</button>
-        <button class="btn-top btn-top-glass" onclick="openDataModal()">Data</button>
+        <button type="button" class="btn-top btn-top-white" onclick="openDepositModal()">+ Deposit</button>
+        <button type="button" class="btn-top btn-top-glass" onclick="openDataModal()">Data</button>
       </div>
     </div>
     <h1 class="brand-title">Arkan Konter</h1>
@@ -700,7 +689,6 @@
 </header>
 
 <main class="container">
-  <!-- Restock Banner -->
   <div class="restock-banner">
     <div>
       <div class="restock-title">Jadwal Rutin Isi Ulang: Selasa &amp; Jumat</div>
@@ -719,12 +707,12 @@
           </div>
           <div class="saldo-hint">Semua tujuan transfer otomatis memotong saldo ini</div>
         </div>
-        <button class="btn-edit-sm" onclick="openEditSaldoModal()">Edit</button>
+        <button type="button" class="btn-edit-sm" onclick="openEditSaldoModal()">Edit</button>
       </div>
       <div class="saldo-amount" id="displaySaldoUtama">Rp 0</div>
       <div class="laci-bar">
         <span class="laci-label">Tunai Laci:</span>
-        <button class="laci-val" id="displayTunaiLaci" onclick="openEditLaciModal()">Rp 0</button>
+        <button type="button" class="laci-val" id="displayTunaiLaci" onclick="openEditLaciModal()">Rp 0</button>
       </div>
     </div>
 
@@ -744,24 +732,22 @@
     </div>
 
     <div class="action-grid">
-      <button class="btn-primary-lg" onclick="switchTab('topup')">+ Transaksi Top Up</button>
-      <button class="btn-secondary-lg" onclick="openExpenseModal()">- Pengeluaran</button>
+      <button type="button" class="btn-primary-lg" onclick="switchTab('topup')">+ Transaksi Top Up</button>
+      <button type="button" class="btn-secondary-lg" onclick="openExpenseModal()">- Pengeluaran</button>
     </div>
 
-    <!-- AI Smart Reminder & Quick Entry Card -->
     <div class="ai-card">
       <div class="ai-header">
         <span class="ai-badge">Asisten AI Arkan</span>
-        <button class="ai-btn-open" onclick="switchTab('ai')">Catat Cepat AI &rarr;</button>
+        <button type="button" class="ai-btn-open" onclick="switchTab('ai')">Catat Cepat AI &rarr;</button>
       </div>
       <ul class="ai-reminder-list" id="aiHomeReminders"></ul>
     </div>
 
-    <!-- Recent Activity -->
     <div class="card">
       <div class="section-head">
         <span class="section-title">Aktivitas Terakhir</span>
-        <button class="link-btn" onclick="switchTab('laporan')">Semua &rarr;</button>
+        <button type="button" class="link-btn" onclick="switchTab('laporan')">Semua &rarr;</button>
       </div>
       <div id="recentTxList"></div>
     </div>
@@ -772,7 +758,7 @@
     <div class="card">
       <div class="section-head">
         <span class="section-title" id="txFormTitle">Catat Transaksi Baru</span>
-        <button class="link-btn" onclick="switchTab('ai')">Pakai Ketik AI &rarr;</button>
+        <button type="button" class="link-btn" onclick="switchTab('ai')">Pakai Ketik AI &rarr;</button>
       </div>
 
       <input type="hidden" id="editTxId" value="" />
@@ -834,12 +820,12 @@
         </div>
       </div>
 
-      <button class="btn-primary-lg" style="width:100%;" id="btnSaveTx" onclick="submitTransaction()">Simpan Transaksi</button>
-      <button class="btn-edit-sm" style="width:100%; margin-top:8px; display:none;" id="btnCancelEdit" onclick="resetTxForm()">Batal Edit</button>
+      <button type="button" class="btn-primary-lg" style="width:100%;" id="btnSaveTx" onclick="submitTransaction()">Simpan Transaksi</button>
+      <button type="button" class="btn-edit-sm" style="width:100%; margin-top:8px; display:none;" id="btnCancelEdit" onclick="resetTxForm()">Batal Edit</button>
     </div>
   </section>
 
-  <!-- TAB 3: ASISTEN AI (CATAT CEPAT & PENGINGAT) -->
+  <!-- TAB 3: ASISTEN AI -->
   <section id="tab-ai" class="tab-view">
     <div class="card" style="border-color:#c4b5fd;">
       <div class="section-head">
@@ -855,8 +841,8 @@ tunai dana 140k admin 10k
 pln 51rb admin 4rb tunai
 ngah cit bayar kasbon 105k"></textarea>
       <div style="display:flex; gap:8px; margin-top:8px;">
-        <button class="btn-primary-lg" style="flex:1; background:var(--purple);" onclick="runAiParser()">Analisis dengan AI</button>
-        <button class="btn-edit-sm" onclick="fillAiExample()">Contoh</button>
+        <button type="button" class="btn-primary-lg" style="flex:1; background:var(--purple);" onclick="runAiParser()">Analisis dengan AI</button>
+        <button type="button" class="btn-edit-sm" onclick="fillAiExample()">Contoh</button>
       </div>
       <div id="aiParseResults" style="margin-top:12px;"></div>
     </div>
@@ -864,7 +850,7 @@ ngah cit bayar kasbon 105k"></textarea>
     <div class="card">
       <div class="section-head">
         <span class="section-title">Pengingat &amp; Audit AI</span>
-        <button class="link-btn" onclick="copyClosingReport()">Salin Laporan Tutup Toko</button>
+        <button type="button" class="link-btn" onclick="copyClosingReport()">Salin Laporan Tutup Toko</button>
       </div>
       <div id="aiFullInsights"></div>
     </div>
@@ -920,22 +906,21 @@ ngah cit bayar kasbon 105k"></textarea>
   </section>
 </main>
 
-<!-- Bottom Navigation -->
 <nav class="bottom-nav">
-  <button class="nav-btn active" id="nav-beranda" onclick="switchTab('beranda')">
+  <button type="button" class="nav-btn active" id="nav-beranda" onclick="switchTab('beranda')">
     <span>Beranda</span>
   </button>
-  <button class="nav-btn" id="nav-topup" onclick="switchTab('topup')">
+  <button type="button" class="nav-btn" id="nav-topup" onclick="switchTab('topup')">
     <span>+ Top Up</span>
   </button>
-  <button class="nav-btn" id="nav-ai" onclick="switchTab('ai')">
+  <button type="button" class="nav-btn" id="nav-ai" onclick="switchTab('ai')">
     <span>AI Pintar</span>
   </button>
-  <button class="nav-btn" id="nav-kasbon" onclick="switchTab('kasbon')">
+  <button type="button" class="nav-btn" id="nav-kasbon" onclick="switchTab('kasbon')">
     <span class="nav-badge" id="kasbonNavDot" style="display:none;"></span>
     <span>Kasbon</span>
   </button>
-  <button class="nav-btn" id="nav-laporan" onclick="switchTab('laporan')">
+  <button type="button" class="nav-btn" id="nav-laporan" onclick="switchTab('laporan')">
     <span>Laporan</span>
   </button>
 </nav>
@@ -945,7 +930,7 @@ ngah cit bayar kasbon 105k"></textarea>
   <div class="modal-sheet">
     <div class="modal-head">
       <span class="modal-title">Edit Saldo Utama</span>
-      <button class="btn-close" onclick="closeModal('modalSaldo')">x</button>
+      <button type="button" class="btn-close" onclick="closeModal('modalSaldo')">x</button>
     </div>
     <div class="form-group">
       <label class="form-label">Nama Label Dompet Utama</label>
@@ -958,7 +943,7 @@ ngah cit bayar kasbon 105k"></textarea>
         <button type="button" class="btn-000" onclick="appendThreeZeros('editSaldoInput', false)">+000</button>
       </div>
     </div>
-    <button class="btn-primary-lg" style="width:100%;" onclick="saveEditSaldo()">Simpan Perubahan Saldo</button>
+    <button type="button" class="btn-primary-lg" style="width:100%;" onclick="saveEditSaldo()">Simpan Perubahan Saldo</button>
   </div>
 </div>
 
@@ -967,7 +952,7 @@ ngah cit bayar kasbon 105k"></textarea>
   <div class="modal-sheet">
     <div class="modal-head">
       <span class="modal-title">+ Isi Ulang / Deposit Saldo Utama</span>
-      <button class="btn-close" onclick="closeModal('modalDeposit')">x</button>
+      <button type="button" class="btn-close" onclick="closeModal('modalDeposit')">x</button>
     </div>
     <div class="form-group">
       <label class="form-label">Nominal Tambah Saldo (Rp)</label>
@@ -983,7 +968,7 @@ ngah cit bayar kasbon 105k"></textarea>
         <option value="luar">Modal Luar / Rekening Pribadi (Laci Tetap)</option>
       </select>
     </div>
-    <button class="btn-primary-lg" style="width:100%;" onclick="saveDeposit()">Tambah Saldo Utama</button>
+    <button type="button" class="btn-primary-lg" style="width:100%;" onclick="saveDeposit()">Tambah Saldo Utama</button>
   </div>
 </div>
 
@@ -992,7 +977,7 @@ ngah cit bayar kasbon 105k"></textarea>
   <div class="modal-sheet">
     <div class="modal-head">
       <span class="modal-title">Edit Tunai Laci</span>
-      <button class="btn-close" onclick="closeModal('modalLaci')">x</button>
+      <button type="button" class="btn-close" onclick="closeModal('modalLaci')">x</button>
     </div>
     <div class="form-group">
       <label class="form-label">Jumlah Uang Tunai Fisik di Laci (Rp)</label>
@@ -1001,7 +986,7 @@ ngah cit bayar kasbon 105k"></textarea>
         <button type="button" class="btn-000" onclick="appendThreeZeros('editLaciInput', false)">+000</button>
       </div>
     </div>
-    <button class="btn-primary-lg" style="width:100%;" onclick="saveEditLaci()">Simpan Tunai Laci</button>
+    <button type="button" class="btn-primary-lg" style="width:100%;" onclick="saveEditLaci()">Simpan Tunai Laci</button>
   </div>
 </div>
 
@@ -1010,7 +995,7 @@ ngah cit bayar kasbon 105k"></textarea>
   <div class="modal-sheet">
     <div class="modal-head">
       <span class="modal-title">Bayar / Cicil Kasbon</span>
-      <button class="btn-close" onclick="closeModal('modalPayKasbon')">x</button>
+      <button type="button" class="btn-close" onclick="closeModal('modalPayKasbon')">x</button>
     </div>
     <input type="hidden" id="payKasbonCustomerKey" />
     <p style="font-size:13px; margin:0 0 10px;" id="payKasbonInfo"></p>
@@ -1021,7 +1006,7 @@ ngah cit bayar kasbon 105k"></textarea>
         <button type="button" class="btn-000" onclick="appendThreeZeros('payKasbonAmount', false)">+000</button>
       </div>
     </div>
-    <button class="btn-primary-lg" style="width:100%; background:var(--green);" onclick="submitPayKasbon()">Terima Pembayaran Tunai</button>
+    <button type="button" class="btn-primary-lg" style="width:100%; background:var(--green);" onclick="submitPayKasbon()">Terima Pembayaran Tunai</button>
   </div>
 </div>
 
@@ -1030,7 +1015,7 @@ ngah cit bayar kasbon 105k"></textarea>
   <div class="modal-sheet">
     <div class="modal-head">
       <span class="modal-title">- Catat Pengeluaran Konter</span>
-      <button class="btn-close" onclick="closeModal('modalExpense')">x</button>
+      <button type="button" class="btn-close" onclick="closeModal('modalExpense')">x</button>
     </div>
     <div class="form-group">
       <label class="form-label">Keterangan Pengeluaran</label>
@@ -1050,7 +1035,7 @@ ngah cit bayar kasbon 105k"></textarea>
         <option value="utama">Saldo Utama</option>
       </select>
     </div>
-    <button class="btn-primary-lg" style="width:100%; background:var(--red);" onclick="saveExpense()">Simpan Pengeluaran</button>
+    <button type="button" class="btn-primary-lg" style="width:100%; background:var(--red);" onclick="saveExpense()">Simpan Pengeluaran</button>
   </div>
 </div>
 
@@ -1059,12 +1044,12 @@ ngah cit bayar kasbon 105k"></textarea>
   <div class="modal-sheet">
     <div class="modal-head">
       <span class="modal-title">Backup &amp; Kelola Data</span>
-      <button class="btn-close" onclick="closeModal('modalData')">x</button>
+      <button type="button" class="btn-close" onclick="closeModal('modalData')">x</button>
     </div>
     <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
       Data tersimpan otomatis di perangkat (LocalStorage &amp; IndexedDB) tanpa internet. Unduh backup secara berkala agar aman.
     </p>
-    <button class="btn-primary-lg" style="width:100%; margin-bottom:10px;" onclick="exportBackupJSON()">Unduh File Backup (.json)</button>
+    <button type="button" class="btn-primary-lg" style="width:100%; margin-bottom:10px;" onclick="exportBackupJSON()">Unduh File Backup (.json)</button>
     <div class="form-group">
       <label class="form-label">Pulihkan dari File Backup (.json)</label>
       <input type="file" id="importFileInput" accept=".json" class="form-control" onchange="importBackupJSON(event)" />
@@ -1088,7 +1073,6 @@ ngah cit bayar kasbon 105k"></textarea>
   let selectedPayMethod = 'Tunai';
   let lastAiParsed = [];
 
-  // Format Rupiah
   function rp(num) {
     const n = Math.round(Number(num) || 0);
     const sign = n < 0 ? '-' : '';
@@ -1103,7 +1087,6 @@ ngah cit bayar kasbon 105k"></textarea>
     window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
   }
 
-  // Dual Persistence: LocalStorage + IndexedDB
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1156,7 +1139,6 @@ ngah cit bayar kasbon 105k"></textarea>
     }
   }
 
-  // Tiered Admin Fee Rule (Arkan Konter)
   function hitungAdminOtomatis(pokok) {
     const p = Number(pokok) || 0;
     if (p <= 0) return 0;
@@ -1191,7 +1173,7 @@ ngah cit bayar kasbon 105k"></textarea>
     document.getElementById('todayDateLabel').textContent =
       `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
 
-    const dayIdx = now.getDay(); // 2 = Selasa, 5 = Jumat
+    const dayIdx = now.getDay();
     const badge = document.getElementById('restockBadge');
     const sub = document.getElementById('restockSubText');
     const kasbonMap = getKasbonSummary();
@@ -1212,10 +1194,8 @@ ngah cit bayar kasbon 105k"></textarea>
     sub.textContent = `Ada ${activeCount} pelanggan kasbon aktif (${rp(activeTotal)})`;
   }
 
-  // Group Kasbon per Customer (Case-insensitive)
   function getKasbonSummary() {
     const map = {};
-    // Process oldest to newest so installments reduce debt chronologically
     const ordered = [...state.transaksi].reverse();
     ordered.forEach(tx => {
       if (!tx.customer) return;
@@ -1242,7 +1222,6 @@ ngah cit bayar kasbon 105k"></textarea>
       }
     });
 
-    // Keep only active kasbon (> 0)
     const active = {};
     Object.values(map).forEach(entry => {
       if (entry.sisa > 0) active[entry.key] = entry;
@@ -1250,7 +1229,6 @@ ngah cit bayar kasbon 105k"></textarea>
     return active;
   }
 
-  // Navigation & Modals
   function switchTab(tabName) {
     document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
@@ -1270,7 +1248,6 @@ ngah cit bayar kasbon 105k"></textarea>
     else updateTxPreview();
   }
 
-  // Balance Modals
   function openEditSaldoModal() {
     document.getElementById('editWalletNameInput').value = state.walletLabel;
     document.getElementById('editSaldoInput').value = state.saldoUtama;
@@ -1329,7 +1306,6 @@ ngah cit bayar kasbon 105k"></textarea>
     showToast('Tunai Laci diperbarui');
   }
 
-  // Transaction Form Logic (ALWAYS deducts Saldo Utama)
   function selectDest(el) {
     document.querySelectorAll('#destChips .chip-choice').forEach(c => c.classList.remove('selected'));
     el.classList.add('selected');
@@ -1361,9 +1337,7 @@ ngah cit bayar kasbon 105k"></textarea>
   }
 
   function applyTxEffect(tx, multiplier) {
-    // multiplier: +1 when adding, -1 when reverting/deleting
     if (tx.type === 'topup') {
-      // ALL destinations deduct ONLY from saldoUtama!
       state.saldoUtama -= multiplier * tx.pokok;
       if (tx.payMethod === 'Tunai') {
         state.tunaiLaci += multiplier * (tx.pokok + tx.admin);
@@ -1487,7 +1461,6 @@ ngah cit bayar kasbon 105k"></textarea>
     showToast('Transaksi dihapus & saldo dikembalikan');
   }
 
-  // Expense
   function openExpenseModal() {
     document.getElementById('expNoteInput').value = '';
     document.getElementById('expAmountInput').value = '';
@@ -1518,7 +1491,6 @@ ngah cit bayar kasbon 105k"></textarea>
     showToast(`Pengeluaran -${rp(amt)} dicatat`);
   }
 
-  // Kasbon Payment
   function openPayKasbonModal(customerKey) {
     const summary = getKasbonSummary();
     const item = summary[customerKey];
@@ -1555,11 +1527,7 @@ ngah cit bayar kasbon 105k"></textarea>
     showToast(`Kasbon ${item.displayName} dibayar +${rp(amt)}`);
   }
 
-  // ==========================================
-  // ON-DEVICE AI ENGINE (NLP PARSER + REMINDER)
-  // ==========================================
   function parseMoneyToken(str) {
-    // Matches 50k, 50rb, 100.000, 140000, 1.5jt
     const clean = str.toLowerCase().replace(/rp/g, '').trim();
     let m = clean.match(/^(\d+(?:[.,]\d+)?)\s*(jt|juta)$/);
     if (m) return Math.round(parseFloat(m[1].replace(',', '.')) * 1000000);
@@ -1580,26 +1548,22 @@ ngah cit bayar kasbon 105k"></textarea>
     if (!raw) return null;
     const lower = raw.toLowerCase();
 
-    // Check if it's a Kasbon Payment ("bayar kasbon", "lunas", "cicil")
     const isPayKasbon = /(bayar\s*kasbon|lunas|cicil)/.test(lower);
 
-    // Detect destination
     let dest = 'DANA';
-    if (/gopay/.test(lower)) dest = 'GoPay';
-    else if (/ovo/.test(lower)) dest = 'OVO';
-    else if (/shopeepay|spay/.test(lower)) dest = 'ShopeePay';
-    else if (/linkaja/.test(lower)) dest = 'LinkAja';
-    else if (/pln|listrik|token/.test(lower)) dest = 'Listrik PLN';
-    else if (/bank|bri|bca|mandiri|bni/.test(lower)) dest = 'Transfer Bank';
+    if (/\bgopay\b/.test(lower)) dest = 'GoPay';
+    else if (/\bovo\b/.test(lower)) dest = 'OVO';
+    else if (/\bshopeepay\b|\bspay\b/.test(lower)) dest = 'ShopeePay';
+    else if (/\blinkaja\b/.test(lower)) dest = 'LinkAja';
+    else if (/\bpln\b|\blistrik\b|\btoken\b/.test(lower)) dest = 'Listrik PLN';
+    else if (/\bbank\b|\bbri\b|\bbca\b|\bmandiri\b|\bbni\b/.test(lower)) dest = 'Transfer Bank';
 
-    // Extract admin if explicitly stated ("admin 4k", "adm 10rb")
     let explicitAdmin = null;
     const adminMatch = lower.match(/(?:admin|adm)\s*(\d+(?:[.,]\d+)?\s*(?:k|rb|ribu|jt)?|\d{1,3}(?:[.,]\d{3})+|\d+)/);
     if (adminMatch) {
       explicitAdmin = parseMoneyToken(adminMatch[1]);
     }
 
-    // Remove admin phrase before finding main nominal
     const withoutAdmin = lower.replace(/(?:admin|adm)\s*(\d+(?:[.,]\d+)?\s*(?:k|rb|ribu|jt)?|\d{1,3}(?:[.,]\d{3})+|\d+)/g, ' ');
     const tokens = withoutAdmin.split(/\s+/);
     let pokok = 0;
@@ -1636,12 +1600,11 @@ ngah cit bayar kasbon 105k"></textarea>
     }
 
     let payMethod = 'Tunai';
-    if (/(kasbon|ngutang|hutang)/.test(lower)) {
+    if (/\b(kasbon|ngutang|hutang)\b/.test(lower)) {
       payMethod = 'Kasbon';
-    } else if (/(tunai|cash|lunas)/.test(lower)) {
+    } else if (/\b(tunai|cash|lunas)\b/.test(lower)) {
       payMethod = 'Tunai';
     } else if (customer) {
-      // Smart default: if a customer name is specified without "tunai", default to Kasbon
       payMethod = 'Kasbon';
     }
 
@@ -1660,17 +1623,13 @@ ngah cit bayar kasbon 105k"></textarea>
 
   function fillAiExample() {
     document.getElementById('aiBatchInput').value =
-      "matnor dana 50k kasbon
-radit gopay 100rb
-tunai dana 140k admin 10k
-pln 51rb admin 4rb tunai";
+      "matnor dana 50k kasbon\nradit gopay 100rb\ntunai dana 140k admin 10k\npln 51rb admin 4rb tunai";
     runAiParser();
   }
 
   function runAiParser() {
     const text = document.getElementById('aiBatchInput').value;
-    const lines = text.split(/
-+/);
+    const lines = text.split(/\n+/);
     lastAiParsed = lines.map(parseSingleLineAI).filter(Boolean);
     const box = document.getElementById('aiParseResults');
 
@@ -1700,7 +1659,7 @@ pln 51rb admin 4rb tunai";
       `;
     });
 
-    html += `<button class="btn-primary-lg" style="width:100%; background:var(--green);" onclick="commitAiParsed()">Simpan Semua Transaksi Tercentang</button>`;
+    html += `<button type="button" class="btn-primary-lg" style="width:100%; background:var(--green);" onclick="commitAiParsed()">Simpan Semua Transaksi Tercentang</button>`;
     box.innerHTML = html;
   }
 
@@ -1735,7 +1694,6 @@ pln 51rb admin 4rb tunai";
     const kasbonMap = getKasbonSummary();
     const activeCustomers = Object.values(kasbonMap).sort((a, b) => b.sisa - a.sisa);
 
-    // 1. Check duplicate transactions today
     const todayTopups = state.transaksi.filter(t => t.type === 'topup' && isToday(t.time));
     for (let i = 0; i < todayTopups.length; i++) {
       for (let j = i + 1; j < todayTopups.length; j++) {
@@ -1754,7 +1712,6 @@ pln 51rb admin 4rb tunai";
       if (reminders.length > 0) break;
     }
 
-    // 2. Restock & Runway prediction
     const omzetToday = todayTopups.reduce((s, t) => s + t.pokok, 0);
     if (omzetToday > 0 && state.saldoUtama < omzetToday) {
       reminders.push({
@@ -1770,7 +1727,6 @@ pln 51rb admin 4rb tunai";
       });
     }
 
-    // 3. Top Kasbon Reminder with 1-tap WhatsApp copy
     if (activeCustomers.length > 0) {
       const top = activeCustomers[0];
       reminders.push({
@@ -1795,12 +1751,8 @@ pln 51rb admin 4rb tunai";
     const item = getKasbonSummary()[customerKey];
     if (!item) return;
     const lines = item.items.map(t => `- Top Up ${t.dest} (${formatTimeShort(t.time)}): ${rp(t.pokok + t.admin)}`);
-    const msg = `Halo ${item.displayName}, sekadar mengingatkan rincian kasbon di *Arkan Konter*:
-${lines.join('
-')}
-*Total Sisa: ${rp(item.sisa)}*
-Terima kasih ya!`;
-    navigator.clipboard?.writeText(msg);
+    const msg = `Halo ${item.displayName}, sekadar mengingatkan rincian kasbon di *Arkan Konter*:\n${lines.join('\n')}\n*Total Sisa: ${rp(item.sisa)}*\nTerima kasih ya!`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg);
     showToast(`Pesan tagihan WA ${item.displayName} disalin!`);
   }
 
@@ -1810,26 +1762,18 @@ Terima kasih ya!`;
     const omzet = topups.reduce((s, t) => s + t.pokok, 0);
     const untung = topups.reduce((s, t) => s + t.admin, 0);
     const kasbonTotal = Object.values(getKasbonSummary()).reduce((s, k) => s + k.sisa, 0);
-    const text = `*LAPORAN TUTUP TOKO - ARKAN KONTER*
-` +
-      `Tanggal: ${document.getElementById('todayDateLabel').textContent}
-` +
-      `• Jumlah Transaksi: ${topups.length} transaksi
-` +
-      `• Omzet Modal Pokok: ${rp(omzet)}
-` +
-      `• Untung Bersih Admin: ${rp(untung)}
-` +
-      `• Sisa Saldo Utama: ${rp(state.saldoUtama)}
-` +
-      `• Uang Tunai Laci: ${rp(state.tunaiLaci)}
-` +
-      `• Total Kasbon Aktif: ${rp(kasbonTotal)}`;
-    navigator.clipboard?.writeText(text);
+    const text = `*LAPORAN TUTUP TOKO - ARKAN KONTER*\n` +
+      `Tanggal: ${document.getElementById('todayDateLabel').textContent}\n` +
+      `- Jumlah Transaksi: ${topups.length} transaksi\n` +
+      `- Omzet Modal Pokok: ${rp(omzet)}\n` +
+      `- Untung Bersih Admin: ${rp(untung)}\n` +
+      `- Sisa Saldo Utama: ${rp(state.saldoUtama)}\n` +
+      `- Uang Tunai Laci: ${rp(state.tunaiLaci)}\n` +
+      `- Total Kasbon Aktif: ${rp(kasbonTotal)}`;
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
     showToast('Laporan tutup toko berhasil disalin!');
   }
 
-  // Backup & Restore
   function exportBackupJSON() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -1864,7 +1808,6 @@ Terima kasih ya!`;
     reader.readAsText(file);
   }
 
-  // Render UI
   function renderTxItemHTML(tx) {
     let pillClass = 'pill-tunai';
     if (tx.payMethod === 'Kasbon') pillClass = 'pill-kasbon';
@@ -1894,8 +1837,8 @@ Terima kasih ya!`;
           <div class="tx-amount" style="color:${tx.type === 'bayar_kasbon' ? 'var(--green)' : tx.type === 'expense' ? 'var(--red)' : 'var(--text)'};">${mainAmount}</div>
           ${tx.type === 'topup' ? `<div class="tx-admin">+Admin ${rp(tx.admin)}</div>` : ''}
           <div class="tx-actions">
-            ${tx.type === 'topup' ? `<button class="icon-btn" onclick="startEditTx(${tx.id})">Edit</button>` : ''}
-            <button class="icon-btn" onclick="deleteTx(${tx.id})">Hapus</button>
+            ${tx.type === 'topup' ? `<button type="button" class="icon-btn" onclick="startEditTx(${tx.id})">Edit</button>` : ''}
+            <button type="button" class="icon-btn" onclick="deleteTx(${tx.id})">Hapus</button>
           </div>
         </div>
       </div>
@@ -1922,29 +1865,25 @@ Terima kasih ya!`;
     document.getElementById('kasbonTabTotal').textContent = rp(totalKasbon);
     document.getElementById('kasbonNavDot').style.display = totalKasbon > 0 ? 'block' : 'none';
 
-    // Customer autocomplete suggestions
     const names = [...new Set(state.transaksi.map(t => t.customer).filter(Boolean))];
     document.getElementById('customerSuggestions').innerHTML =
       names.map(n => `<option value="${n}"></option>`).join('');
 
-    // AI Reminders on Home & AI Tab
     const reminders = buildAiReminders();
     const remHtml = reminders.map(r => `
       <li class="ai-reminder-item">
         <span>${r.text}</span>
-        <button class="btn-mini" style="background:var(--purple-soft); color:var(--purple);" onclick="${r.actionFn}">${r.actionLabel}</button>
+        <button type="button" class="btn-mini" style="background:var(--purple-soft); color:var(--purple);" onclick="${r.actionFn}">${r.actionLabel}</button>
       </li>
     `).join('');
     document.getElementById('aiHomeReminders').innerHTML = remHtml;
     document.getElementById('aiFullInsights').innerHTML = `<ul class="ai-reminder-list">${remHtml}</ul>`;
 
-    // Recent transactions (top 5)
     const recentEl = document.getElementById('recentTxList');
     recentEl.innerHTML = state.transaksi.length
       ? state.transaksi.slice(0, 5).map(renderTxItemHTML).join('')
       : `<div class="empty-state">Belum ada transaksi. Klik <strong>+ Transaksi Top Up</strong> atau <strong>AI Pintar</strong> untuk mulai mencatat.</div>`;
 
-    // Kasbon list
     const kasbonEl = document.getElementById('kasbonListContainer');
     const kasbonItems = Object.values(kasbonMap).sort((a, b) => b.sisa - a.sisa);
     kasbonEl.innerHTML = kasbonItems.length
@@ -1957,15 +1896,14 @@ Terima kasih ya!`;
             <div class="tx-right">
               <div class="tx-amount" style="color:var(--amber);">${rp(k.sisa)}</div>
               <div class="tx-actions">
-                <button class="btn-mini" style="background:#f1f5f9; color:var(--text);" onclick="copyWaReminder('${k.key}')">WA</button>
-                <button class="btn-mini" style="background:var(--green-soft); color:var(--green);" onclick="openPayKasbonModal('${k.key}')">Bayar / Cicil</button>
+                <button type="button" class="btn-mini" style="background:#f1f5f9; color:var(--text);" onclick="copyWaReminder('${k.key}')">WA</button>
+                <button type="button" class="btn-mini" style="background:var(--green-soft); color:var(--green);" onclick="openPayKasbonModal('${k.key}')">Bayar / Cicil</button>
               </div>
             </div>
           </div>
         `).join('')
       : `<div class="empty-state">Tidak ada pelanggan kasbon aktif saat ini.</div>`;
 
-    // Laporan tab
     const filter = document.getElementById('reportFilter').value;
     const filtered = filter === 'today' ? state.transaksi.filter(t => isToday(t.time)) : state.transaksi;
     const repTopups = filtered.filter(t => t.type === 'topup');
@@ -1979,7 +1917,6 @@ Terima kasih ya!`;
       : `<div class="empty-state">Belum ada data pada filter ini.</div>`;
   }
 
-  // Register Service Worker for Offline PWA
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
