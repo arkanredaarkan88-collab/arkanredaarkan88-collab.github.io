@@ -790,7 +790,22 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Nominal Modal Pokok (Saldo yang Ditransfer)</label>
+        <label class="form-label">Pilih Cepat Nominal Top Up (Otomatis Hitung Admin)</label>
+        <div class="chip-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 8px;" id="quickNominalChips">
+          <div class="chip-choice" onclick="setQuickPokok(10000)">10rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(15000)">15rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(20000)">20rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(25000)">25rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(30000)">30rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(50000)">50rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(100000)">100rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(150000)">150rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(200000)">200rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(250000)">250rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(300000)">300rb</div>
+          <div class="chip-choice" onclick="setQuickPokok(500000)">500rb</div>
+        </div>
+        <label class="form-label">Atau Ketik Manual Nominal Modal Pokok (Rp)</label>
         <div class="input-row">
           <input type="number" id="inputPokok" class="form-control" placeholder="Contoh: 100000" oninput="onPokokChange()" />
           <button type="button" class="btn-000" onclick="appendThreeZeros('inputPokok', true)">+000</button>
@@ -1375,11 +1390,27 @@ ngah cit bayar kasbon 105k"></textarea>
       method === 'Kasbon' ? 'Nama Pelanggan (Wajib untuk Kasbon)' : 'Nama Pelanggan (Opsional)';
   }
 
+  function setQuickPokok(val) {
+    document.getElementById('inputPokok').value = val;
+    document.getElementById('inputAdmin').value = hitungAdminOtomatis(val);
+    updateQuickChipHighlight(val);
+    updateTxPreview();
+  }
+
+  function updateQuickChipHighlight(val) {
+    document.querySelectorAll('#quickNominalChips .chip-choice').forEach(chip => {
+      const text = chip.textContent.replace('rb', '');
+      const chipVal = Number(text) * 1000;
+      chip.classList.toggle('selected', chipVal === Number(val));
+    });
+  }
+
   function onPokokChange() {
     const pokok = Number(document.getElementById('inputPokok').value) || 0;
     if (!document.getElementById('editTxId').value) {
       document.getElementById('inputAdmin').value = hitungAdminOtomatis(pokok);
     }
+    updateQuickChipHighlight(pokok);
     updateTxPreview();
   }
 
@@ -1500,6 +1531,7 @@ ngah cit bayar kasbon 105k"></textarea>
     document.getElementById('btnCancelEdit').style.display = 'none';
     document.getElementById('inputPokok').value = '';
     document.getElementById('inputAdmin').value = '';
+    updateQuickChipHighlight(0);
     document.getElementById('inputCustomer').value = '';
     selectPayMethod('Tunai');
     updateTxPreview();
