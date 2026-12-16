@@ -1,10 +1,12 @@
-const CACHE_NAME = 'arkan-konter-v6-light-cache-v2';
+const CACHE_NAME = 'arkan-konter-v6-light-cache-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './screenshot-mobile.png',
+  './screenshot-wide.png'
 ];
 
 self.addEventListener('install', (event) => {

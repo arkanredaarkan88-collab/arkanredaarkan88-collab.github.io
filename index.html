@@ -11,25 +11,21 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <style>
     :root {
-      /* Light Fintech Color Palette */
       --bg-page: #F4F7FA;
       --bg-card: #FFFFFF;
       --bg-subtle: #F8FAFC;
       --border-light: #E2E8F0;
 
-      /* Primary Blue */
       --primary: #0B6BCB;
       --primary-dark: #0958A8;
       --primary-light: #0E74C9;
       --primary-soft: #E0F2FE;
       --primary-soft-text: #0369A1;
 
-      /* Typography */
       --text-primary: #0F172A;
       --text-secondary: #64748B;
       --text-on-primary: #FFFFFF;
 
-      /* Status & Accents */
       --success-text: #15803D;
       --success-bg: #DCFCE7;
 
@@ -70,7 +66,6 @@
       overflow-x: hidden;
     }
 
-    /* Top Blue Fintech Header */
     .top-header-wrap {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
       color: var(--text-on-primary);
@@ -204,7 +199,6 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    /* One-Tap Undo Quick Strip (Beranda) */
     .undo-strip {
       padding: 10px 13px;
       margin-bottom: 11px;
@@ -249,7 +243,6 @@
       transform: scale(0.96);
     }
 
-    /* Banner Jadwal Kulakan Selasa & Jumat */
     .restock-banner {
       padding: 12px 14px;
       margin-bottom: 13px;
@@ -288,7 +281,6 @@
       cursor: pointer;
     }
 
-    /* Hero Balance Card */
     .balance-card {
       padding: 16px;
       margin-bottom: 12px;
@@ -364,7 +356,6 @@
       cursor: pointer;
     }
 
-    /* 3-Column Metrics Strip */
     .metrics-three {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -397,7 +388,6 @@
     .val-green { color: var(--success-text); }
     .val-amber { color: var(--warning-text); }
 
-    /* Quick Action Buttons Row */
     .quick-actions-row {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -435,7 +425,6 @@
 
     .btn-outline-white:active { transform: scale(0.98); }
 
-    /* AI Lavender Card */
     .ai-card {
       background: var(--ai-card-bg);
       border: 1px solid var(--ai-border);
@@ -744,7 +733,6 @@
       cursor: pointer;
     }
 
-    /* Transaction List Item */
     .tx-item {
       padding: 12px 0;
       border-bottom: 1px solid var(--border-light);
@@ -831,7 +819,6 @@
       margin-top: 7px;
     }
 
-    /* AI Chat Feed */
     .ai-feed {
       max-height: 290px;
       overflow-y: auto;
@@ -868,7 +855,6 @@
       max-width: 88%;
     }
 
-    /* 5-Tab Bottom Light Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -979,7 +965,6 @@
       margin-bottom: 12px;
     }
 
-    /* Interactive Toast with One-Tap Undo Button */
     .toast {
       position: fixed;
       top: calc(var(--safe-top) + 12px);
@@ -1048,7 +1033,7 @@
       <button id="restockPillBtn" class="pill-today" onclick="switchTab('laporan')">Isi Saldo</button>
     </div>
 
-    <!-- One-Tap Restore Previous Data Strip (Appears automatically whenever undo history is available) -->
+    <!-- One-Tap Restore Previous Data Strip -->
     <div id="undoStrip" class="undo-strip">
       <div class="undo-strip-info">
         <strong>↩️ Kembali Data Sebelumnya</strong>
@@ -1059,7 +1044,6 @@
 
     <!-- TAB 1: BERANDA -->
     <div id="tab-beranda" class="tab-pane active">
-      <!-- Saldo Utama DANA Card -->
       <div class="card balance-card">
         <div class="balance-top">
           <div>
@@ -1080,7 +1064,6 @@
         </div>
       </div>
 
-      <!-- 3-Column Metrics: Omzet Hari Ini, Untung Bersih, Total Kasbon -->
       <div class="metrics-three">
         <div class="card mini-metric">
           <div class="mini-label">OMZET HARI INI</div>
@@ -1096,13 +1079,11 @@
         </div>
       </div>
 
-      <!-- Quick Actions -->
       <div class="quick-actions-row">
         <button class="btn-main-blue" onclick="switchTab('kasir')">+ Transaksi Top Up</button>
         <button class="btn-outline-white" onclick="generateClosingReportModal()">📊 Tutup Toko</button>
       </div>
 
-      <!-- Asisten AI Arkan Card -->
       <div class="ai-card">
         <div class="ai-card-header">
           <span class="badge-ai-purple">✨ Asisten AI Arkan</span>
@@ -1111,7 +1092,6 @@
         <div id="aiAuditBox"></div>
       </div>
 
-      <!-- Aktivitas Terakhir -->
       <div class="card card-section">
         <div class="section-title">
           <span>AKTIVITAS TERAKHIR</span>
@@ -1193,7 +1173,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: AI PINTAR (ASISTEN AI) -->
+    <!-- TAB 3: AI PINTAR -->
     <div id="tab-ai" class="tab-pane">
       <div class="card card-section">
         <div class="section-title-normal">
@@ -1455,7 +1435,6 @@
       renderAll();
     }
 
-    // Save snapshot before any mutation so 1-tap Undo immediately reverts to previous data
     function pushUndoSnapshot(actionLabel) {
       if (!Array.isArray(appState.undoStack)) appState.undoStack = [];
       const snapshot = {
@@ -1471,7 +1450,6 @@
       }
     }
 
-    // One-Tap Immediate Undo: Restores previous data with a single tap
     function undoPreviousData() {
       if (!Array.isArray(appState.undoStack) || appState.undoStack.length === 0) {
         showToast('Belum ada data sebelumnya untuk dikembalikan', false);
@@ -1485,7 +1463,6 @@
       showToast(`✅ Dikembalikan (${prev.label})`, appState.undoStack.length > 0);
     }
 
-    // Tarif Admin Berjenjang: <20k: 3k, 20k-120k: 5k, 130k+: 10k, 300k+: 15k
     function calculateTieredAdmin(nominal) {
       if (!nominal || nominal <= 0) return 0;
       if (nominal < 20000) return 3000;
@@ -1555,7 +1532,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Deteksi Duplikasi Transaksi (<10 menit)
     function isDuplicateTx(customer, provider, nominal) {
       const now = Date.now();
       return appState.transactions.some(tx => {
@@ -1667,7 +1643,6 @@
       showToast('Transaksi dihapus', true);
     }
 
-    // ASISTEN AI OFFLINE PARSER
     function parseAmountToken(token) {
       const clean = token.toLowerCase().replace(/rp|\./g, '').replace(/,/g, '.').trim();
       const match = clean.match(/^(\d+(?:\.\d+)?)(k|rb|ribu|jt|juta)?$/);
@@ -1734,7 +1709,6 @@
       for (const line of lines) {
         const lower = line.toLowerCase();
 
-        // 0. Check Balance / Quick Report query
         if (/^(cek\s*saldo|saldo|rekap|laporan|omzet|laba)$/.test(lower)) {
           let totalKasbon = 0, profitToday = 0, omzetToday = 0;
           for (const tx of appState.transactions) {
@@ -1755,7 +1729,6 @@
           continue;
         }
 
-        // 1. Check Restock / Kulakan / Deposit
         if (/^(kulakan|deposit|isi\s*saldo|tambah\s*saldo)/.test(lower)) {
           const tokens = lower.split(/\s+/);
           let amt = null;
@@ -1774,7 +1747,6 @@
           continue;
         }
 
-        // 2. Check Kasbon Payment / Cicilan
         if (/^(bayar\s*kasbon|cicil|pelunasan|lunas\s+kasbon|lunas\s+)/.test(lower)) {
           const cleaned = line.replace(/^(bayar\s*kasbon|cicil|pelunasan|lunas\s+kasbon|lunas)\s*/i, '').trim();
           const tokens = cleaned.split(/\s+/);
@@ -1804,7 +1776,6 @@
           continue;
         }
 
-        // 3. Parse Top-Up Transaction
         const tokens = line.split(/\s+/);
         let provider = 'DANA';
         let status = 'LUNAS';
@@ -1912,7 +1883,6 @@
       appState.cashBalance += pay;
     }
 
-    // Kasbon Modal & WhatsApp Bill
     function openCicilModal(customerName, remaining) {
       activeCicilCustomer = customerName;
       activeCicilMax = remaining;
@@ -1947,7 +1917,6 @@
       openTextModal('Tagihan WhatsApp Kasbon', msg);
     }
 
-    // Struk Digital & Laporan Tutup Toko Modal
     function openReceiptModal(id) {
       const tx = appState.transactions.find(t => t.id === id);
       if (!tx) return;
@@ -2024,7 +1993,6 @@
       window.open(`https://wa.me/?text=${txt}`, '_blank');
     }
 
-    // Wallet & Cash Controls
     function addWalletBalance() {
       const amt = Number(document.getElementById('restockAmount').value) || 0;
       if (amt <= 0) return;
@@ -2055,7 +2023,6 @@
       showToast('Tunai laci diatur ulang!', true);
     }
 
-    // Backup, Restore & CSV
     function exportBackup() {
       const exportObj = {
         walletBalance: appState.walletBalance,
@@ -2168,7 +2135,6 @@
         year: 'numeric'
       });
 
-      // Update One-Tap Undo controls across Header, Beranda Strip, and Laporan
       const undoCount = Array.isArray(appState.undoStack) ? appState.undoStack.length : 0;
       const headerUndoBtn = document.getElementById('headerUndoBtn');
       const undoStrip = document.getElementById('undoStrip');
@@ -2218,7 +2184,6 @@
       const kasbonCount = Object.keys(kasbonMap).length;
       document.getElementById('kasbonDot').style.display = kasbonCount > 0 ? 'block' : 'none';
 
-      // Restock banner dynamic subtitle & pill
       document.getElementById('restockSub').textContent = kasbonCount > 0
         ? `Ada ${kasbonCount} pelanggan kasbon aktif (${formatRp(totalKasbon)})`
         : 'Tidak ada kasbon aktif • Cek saldo sebelum jam ramai';
@@ -2229,7 +2194,6 @@
         document.getElementById('restockPillBtn').textContent = 'Isi Saldo';
       }
 
-      // Customer datalist autocomplete
       document.getElementById('customerSuggestions').innerHTML = Array.from(customerSet)
         .map(name => `<option value="${escapeHtml(name)}"></option>`)
         .join('');
@@ -2244,7 +2208,6 @@
       document.getElementById('statAllOmzet').textContent = formatRp(allOmzet);
       document.getElementById('statAllProfit').textContent = formatRp(allProfit);
 
-      // AI Audit Card (Beranda)
       const kasbonSorted = Object.values(kasbonMap).sort((a, b) => b.debt - a.debt);
       const aiCards = [];
 
@@ -2278,13 +2241,11 @@
       }
       document.getElementById('aiAuditBox').innerHTML = aiCards.join('');
 
-      // Recent list (Beranda)
       const recent = appState.transactions.slice(0, 4);
       document.getElementById('recentTxList').innerHTML = recent.length
         ? recent.map(tx => renderTxRow(tx, false)).join('')
         : '<div class="empty-state">Belum ada aktivitas transaksi hari ini.</div>';
 
-      // Full history with filter + search (Laporan)
       const filter = document.getElementById('historyFilter').value;
       const query = (document.getElementById('historySearch').value || '').toLowerCase().trim();
       const filtered = appState.transactions.filter(tx => {
@@ -2299,7 +2260,6 @@
         ? filtered.map(tx => renderTxRow(tx, true)).join('')
         : '<div class="empty-state">Tidak ada transaksi yang cocok.</div>';
 
-      // Kasbon list (Kasbon)
       document.getElementById('kasbonList').innerHTML = kasbonSorted.length
         ? kasbonSorted.map(item => {
             const encodedName = encodeURIComponent(item.customer);
