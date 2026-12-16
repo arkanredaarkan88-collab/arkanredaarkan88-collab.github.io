@@ -1,8 +1,14 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.arkanredaarkan88_collab.twa",
-        "sha256_cert_fingerprints": ["49:8B:82:41:BC:55:04:17:78:32:51:F6:04:2F:41:D0:B3:41:29:64:96:A4:6A:B6:91:A2:2F:7F:68:F3:57:AB"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.arkanredaarkan88_collab.arkankonter",
+      "sha256_cert_fingerprints": [
+        "PASTE_SHA256_FINGERPRINT_DARI_PWABUILDER_DI_SINI"
+      ]
+    }
+  }
+]
