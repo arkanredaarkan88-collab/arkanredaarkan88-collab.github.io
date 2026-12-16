@@ -3,30 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#0B6BCB" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Arkan Konter v6 • AI</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Arkan Konter • Kasir & Asisten AI</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <style>
     :root {
-      --bg-base: #090d16;
-      --bg-grad-1: rgba(16, 185, 129, 0.16);
-      --bg-grad-2: rgba(56, 189, 248, 0.14);
-      --glass-bg: rgba(20, 29, 47, 0.74);
-      --glass-border: rgba(255, 255, 255, 0.13);
-      --glass-highlight: rgba(255, 255, 255, 0.06);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --cyan: #38bdf8;
-      --purple: #a78bfa;
-      --amber: #f59e0b;
-      --danger: #ef4444;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      /* Light Fintech Color Palette */
+      --bg-page: #F4F7FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-light: #E2E8F0;
+
+      /* Primary Blue */
+      --primary: #0B6BCB;
+      --primary-dark: #0958A8;
+      --primary-light: #0E74C9;
+      --primary-soft: #E0F2FE;
+      --primary-soft-text: #0369A1;
+
+      /* Typography */
+      --text-primary: #0F172A;
+      --text-secondary: #64748B;
+      --text-on-primary: #FFFFFF;
+
+      /* Status & Accents */
+      --success-text: #15803D;
+      --success-bg: #DCFCE7;
+
+      --warning-text: #D97706;
+      --warning-banner-bg: #FEF9C3;
+      --warning-banner-border: #FDE047;
+      --warning-banner-text: #854D0E;
+      --warning-pill-bg: #FACC15;
+
+      --ai-accent: #7C3AED;
+      --ai-card-bg: #F5F3FF;
+      --ai-item-bg: #EDE9FE;
+      --ai-border: #DDD6FE;
+      --ai-text: #5B21B6;
+
+      --danger-text: #DC2626;
+      --danger-bg: #FEE2E2;
+
+      --radius-lg: 18px;
+      --radius-md: 13px;
       --safe-top: env(safe-area-inset-top, 12px);
       --safe-bottom: env(safe-area-inset-bottom, 12px);
     }
@@ -40,118 +63,446 @@
     }
 
     body {
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 42%),
-        radial-gradient(circle at 88% 22%, var(--bg-grad-2), transparent 45%);
-      color: var(--text-main);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
       min-height: 100vh;
-      padding-top: calc(var(--safe-top) + 10px);
-      padding-bottom: calc(var(--safe-bottom) + 92px);
+      padding-bottom: calc(var(--safe-bottom) + 84px);
       overflow-x: hidden;
+    }
+
+    /* Top Blue Fintech Header */
+    .top-header-wrap {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      color: var(--text-on-primary);
+      padding-top: calc(var(--safe-top) + 14px);
+      padding-bottom: 24px;
+      padding-left: 16px;
+      padding-right: 16px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 16px rgba(11, 107, 203, 0.18);
+    }
+
+    .header-inner {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+
+    .badge-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      white-space: nowrap;
+    }
+
+    .dot-online {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      display: inline-block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-header-undo {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #FDE047;
+      background: #FEF9C3;
+      color: #854D0E;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-header-undo:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-header-undo:not(:disabled):active {
+      transform: scale(0.95);
+    }
+
+    .btn-header-white {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-header-ghost {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-date {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 3px;
+      font-weight: 500;
     }
 
     .container {
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 0 14px;
+      padding: 14px 14px 0 14px;
     }
 
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-highlight);
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    .header {
-      display: flex;
-      justify-content: space-between;
+    /* One-Tap Undo Quick Strip (Beranda) */
+    .undo-strip {
+      padding: 10px 13px;
+      margin-bottom: 11px;
+      border-radius: var(--radius-md);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      display: none;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .undo-strip.visible {
+      display: flex;
+    }
+
+    .undo-strip-info {
+      font-size: 0.76rem;
+      color: #1E3A8A;
+      line-height: 1.35;
+    }
+
+    .undo-strip-info strong {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--primary-dark);
+    }
+
+    .btn-undo-now {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-undo-now:active {
+      transform: scale(0.96);
+    }
+
+    /* Banner Jadwal Kulakan Selasa & Jumat */
+    .restock-banner {
+      padding: 12px 14px;
+      margin-bottom: 13px;
+      border-radius: var(--radius-md);
+      background: var(--warning-banner-bg);
+      border: 1px solid var(--warning-banner-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .restock-banner strong {
+      color: var(--warning-banner-text);
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .restock-banner span {
+      color: #92400E;
+      font-size: 0.75rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .pill-today {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--warning-pill-bg);
+      color: #713F12;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Hero Balance Card */
+    .balance-card {
+      padding: 16px;
       margin-bottom: 12px;
     }
 
-    .brand-title {
-      font-size: 1.2rem;
+    .balance-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .balance-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .balance-sub {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .balance-amount {
+      font-size: 1.85rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+      margin: 12px 0 14px 0;
+    }
+
+    .cash-drawer-bar {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .cash-drawer-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .cash-drawer-right {
       display: flex;
       align-items: center;
       gap: 7px;
     }
 
-    .badge-offline {
-      font-size: 0.68rem;
-      font-weight: 700;
+    .pill-cash {
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 800;
+      font-size: 0.76rem;
       padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 8px;
     }
 
-    .restock-banner {
-      padding: 11px 14px;
-      margin-bottom: 14px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.14));
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.82rem;
-    }
-
-    .restock-banner.today-active {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(16, 185, 129, 0.24));
-      border-color: #fbbf24;
-    }
-
-    .restock-banner strong {
-      color: #fcd34d;
-      display: block;
-      font-size: 0.84rem;
-    }
-
-    .restock-banner span {
-      color: #e2e8f0;
+    .pill-backup-link {
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      font-weight: 700;
       font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
     }
 
-    .metrics-grid {
+    /* 3-Column Metrics Strip */
+    .metrics-three {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
     }
 
-    .metric-card {
-      padding: 12px 13px;
+    .mini-metric {
+      padding: 11px 10px;
       border-radius: var(--radius-md);
     }
 
-    .metric-label {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      font-weight: 600;
+    .mini-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 5px;
     }
 
-    .metric-value {
-      font-size: 1.02rem;
+    .mini-val {
+      font-size: 0.92rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       word-break: break-word;
     }
 
-    .val-dana { color: var(--cyan); }
-    .val-profit { color: #34d399; }
-    .val-omzet { color: #f8fafc; }
-    .val-kasbon { color: #fbbf24; }
+    .val-dark { color: var(--text-primary); }
+    .val-green { color: var(--success-text); }
+    .val-amber { color: var(--warning-text); }
+
+    /* Quick Action Buttons Row */
+    .quick-actions-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-main-blue {
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: var(--text-on-primary);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(11, 107, 203, 0.22);
+    }
+
+    .btn-main-blue:active {
+      background: var(--primary-dark);
+      transform: scale(0.98);
+    }
+
+    .btn-outline-white {
+      padding: 13px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-outline-white:active { transform: scale(0.98); }
+
+    /* AI Lavender Card */
+    .ai-card {
+      background: var(--ai-card-bg);
+      border: 1px solid var(--ai-border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ai-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 11px;
+      gap: 8px;
+    }
+
+    .badge-ai-purple {
+      background: var(--ai-accent);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-ai-pill {
+      background: #FFFFFF;
+      color: var(--ai-accent);
+      border: 1px solid var(--ai-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .ai-insight-item {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--ai-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .ai-insight-item:last-child { margin-bottom: 0; }
+
+    .btn-ai-mini {
+      background: var(--ai-item-bg);
+      color: var(--ai-text);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
 
     .card-section {
       padding: 15px;
@@ -159,40 +510,66 @@
     }
 
     .section-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      margin-bottom: 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
 
+    .section-title-normal {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-blue {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: none;
+    }
+
     .form-group {
-      margin-bottom: 11px;
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 0.76rem;
-      color: var(--text-muted);
+      font-size: 0.77rem;
+      color: var(--text-secondary);
       margin-bottom: 5px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     input, select, textarea {
       width: 100%;
       padding: 11px 12px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(9, 13, 22, 0.78);
-      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
       font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
+      border-color: var(--primary);
+      background: #FFFFFF;
     }
 
     textarea {
@@ -207,11 +584,11 @@
     }
 
     .btn-000 {
-      padding: 0 14px;
+      padding: 0 15px;
       border-radius: 12px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
+      border: 1px solid #BAE6FD;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
       font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
@@ -228,19 +605,20 @@
     }
 
     .chip {
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: #cbd5e1;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
       cursor: pointer;
     }
 
     .chip:active {
-      background: rgba(16, 185, 129, 0.25);
-      border-color: var(--accent);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .two-col {
@@ -250,33 +628,36 @@
     }
 
     .summary-strip {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: var(--primary-soft);
+      border: 1px solid #BAE6FD;
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
       font-size: 0.84rem;
+      color: var(--primary-soft-text);
+      font-weight: 600;
     }
 
     .summary-strip strong {
-      font-size: 1rem;
-      color: #34d399;
+      font-size: 1.02rem;
+      color: var(--primary);
+      font-weight: 800;
     }
 
     .btn-primary {
       width: 100%;
       padding: 12px;
-      border-radius: 14px;
+      border-radius: 13px;
       border: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
+      background: var(--primary);
+      color: #FFFFFF;
       font-weight: 800;
       font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 4px 12px rgba(11, 107, 203, 0.2);
     }
 
     .btn-primary:active { transform: scale(0.98); }
@@ -284,64 +665,101 @@
     .btn-ai {
       width: 100%;
       padding: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(59, 130, 246, 0.85));
-      color: #ffffff;
+      border-radius: 13px;
+      border: none;
+      background: var(--ai-accent);
+      color: #FFFFFF;
       font-weight: 800;
       font-size: 0.92rem;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.22);
     }
 
     .btn-secondary {
-      padding: 8px 11px;
-      border-radius: 11px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
+    }
+
+    .btn-undo-full {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #FDE047;
+      background: #FEF9C3;
+      color: #854D0E;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-undo-full:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: var(--bg-subtle);
+      border-color: var(--border-light);
+      color: var(--text-secondary);
     }
 
     .btn-wa {
-      padding: 7px 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      font-weight: 700;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .btn-danger {
-      padding: 6px 9px;
+      padding: 6px 11px;
       border-radius: 9px;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      font-size: 0.73rem;
+      border: 1px solid #BBF7D0;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 800;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .btn-small-pill {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.71rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-edit {
-      padding: 6px 9px;
-      border-radius: 9px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      font-size: 0.73rem;
+    .btn-small-danger {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: var(--danger-text);
+      font-size: 0.71rem;
       font-weight: 700;
       cursor: pointer;
     }
 
+    /* Transaction List Item */
     .tx-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .tx-box {
       padding: 12px;
       border-radius: 14px;
-      background: rgba(9, 13, 22, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
       margin-bottom: 9px;
     }
 
@@ -350,23 +768,36 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 6px;
     }
 
     .tx-name {
-      font-weight: 700;
-      font-size: 0.89rem;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .tx-meta {
-      font-size: 0.73rem;
-      color: var(--text-muted);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
     }
 
     .tx-amount {
       text-align: right;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .tx-admin-green {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--success-text);
+      margin-top: 2px;
     }
 
     .pill {
@@ -374,18 +805,22 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.67rem;
-      font-weight: 700;
-      margin-top: 4px;
+      font-weight: 800;
     }
 
     .pill-lunas {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
+      background: var(--success-bg);
+      color: var(--success-text);
     }
 
     .pill-kasbon {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fbbf24;
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .pill-info {
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
     }
 
     .tx-actions {
@@ -393,107 +828,108 @@
       justify-content: flex-end;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 7px;
     }
 
-    /* AI Chat Bubbles */
+    /* AI Chat Feed */
     .ai-feed {
-      max-height: 280px;
+      max-height: 290px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
       margin-bottom: 12px;
-      padding-right: 2px;
+      padding: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
     }
 
     .bubble {
       padding: 10px 12px;
-      border-radius: 14px;
+      border-radius: 13px;
       font-size: 0.82rem;
       line-height: 1.45;
       white-space: pre-line;
     }
 
     .bubble-ai {
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(167, 139, 250, 0.3);
-      color: #ede9fe;
+      background: var(--ai-card-bg);
+      border: 1px solid var(--ai-border);
+      color: var(--text-primary);
       align-self: flex-start;
       max-width: 92%;
     }
 
     .bubble-user {
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #ecfdf5;
+      background: var(--primary);
+      color: #FFFFFF;
       align-self: flex-end;
       max-width: 88%;
     }
 
-    .audit-alert {
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.78rem;
-      margin-bottom: 8px;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-    }
-
-    /* 5-Tab Bottom Liquid Glass Navigation */
+    /* 5-Tab Bottom Light Navigation Bar */
     .bottom-nav {
       position: fixed;
-      bottom: calc(var(--safe-bottom) + 8px);
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 18px);
-      max-width: 462px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding-bottom: calc(var(--safe-bottom) + 4px);
+      padding-top: 6px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+      z-index: 100;
+    }
+
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 5px;
-      border-radius: 22px;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      z-index: 100;
+      padding: 0 6px;
     }
 
     .nav-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      padding: 7px 2px;
-      border-radius: 15px;
-      font-size: 0.66rem;
+      color: var(--text-secondary);
+      padding: 5px 2px;
+      border-radius: 12px;
+      font-size: 0.68rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      position: relative;
+      transition: color 0.15s ease;
     }
 
     .nav-btn.active {
-      background: rgba(16, 185, 129, 0.22);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.34);
+      color: var(--primary);
+      font-weight: 800;
     }
 
     .nav-btn[data-tab="ai"].active {
-      background: rgba(139, 92, 246, 0.24);
-      color: #c4b5fd;
-      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: var(--ai-accent);
     }
 
     .nav-icon {
-      font-size: 1rem;
+      font-size: 1.05rem;
       line-height: 1;
+    }
+
+    .kasbon-dot {
+      position: absolute;
+      top: 3px;
+      right: 22%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger-text);
+      display: none;
     }
 
     .tab-pane { display: none; }
@@ -502,15 +938,15 @@
     .empty-state {
       text-align: center;
       padding: 20px 10px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-size: 0.82rem;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.74);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -524,117 +960,173 @@
       width: 100%;
       max-width: 410px;
       padding: 18px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
     }
 
     .receipt-box {
-      background: #f8fafc;
-      color: #0f172a;
-      border-radius: 14px;
-      padding: 16px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 13px;
+      padding: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       line-height: 1.5;
       white-space: pre-wrap;
       margin-bottom: 12px;
     }
 
+    /* Interactive Toast with One-Tap Undo Button */
     .toast {
       position: fixed;
       top: calc(var(--safe-top) + 12px);
       left: 50%;
       transform: translateX(-50%);
-      background: #10b981;
-      color: #06281e;
-      font-weight: 800;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-weight: 700;
       font-size: 0.8rem;
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
       z-index: 300;
       display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    .toast-undo-btn {
+      background: #FACC15;
+      color: #713F12;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast">Tersimpan!</div>
+  <div id="toast" class="toast">
+    <span id="toastText">Tersimpan!</span>
+    <button id="toastUndoBtn" class="toast-undo-btn" style="display:none;" onclick="undoPreviousData()">↩️ Kembalikan</button>
+  </div>
+
+  <!-- Top Blue Fintech Header -->
+  <header class="top-header-wrap">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <span class="badge-offline"><span class="dot-online"></span> Offline Ready</span>
+        <div class="header-actions">
+          <button id="headerUndoBtn" class="btn-header-undo" onclick="undoPreviousData()" disabled title="Pencet sekali langsung kembali data sebelumnya">↩️ Undo</button>
+          <button class="btn-header-white" onclick="switchTab('laporan')">+ Deposit</button>
+          <button class="btn-header-ghost" onclick="switchTab('laporan')">Data</button>
+        </div>
+      </div>
+      <div class="brand-title">Arkan Konter</div>
+      <div id="headerDateText" class="brand-date">Memuat tanggal...</div>
+    </div>
+  </header>
 
   <div class="container">
-    <!-- Header -->
-    <div class="header">
-      <div class="brand-title">
-        <span>⚡ Arkan Konter</span>
-      </div>
-      <span class="badge-offline">AI + OFFLINE DB v6</span>
-    </div>
-
-    <!-- Restock Banner Selasa & Jumat -->
+    <!-- Banner Jadwal Rutin Isi Ulang: Selasa & Jumat -->
     <div id="restockBanner" class="restock-banner">
       <div>
-        <strong id="restockTitle">📅 Jadwal Kulakan Saldo: Selasa & Jumat</strong>
-        <span id="restockSub">Cek saldo DANA & E-Wallet sebelum jam ramai.</span>
+        <strong id="restockTitle">Jadwal Rutin Isi Ulang: Selasa & Jumat</strong>
+        <span id="restockSub">Cek saldo DANA & kasbon pelanggan aktif.</span>
       </div>
-      <button class="btn-secondary" onclick="switchTab('laporan')">Isi Saldo</button>
+      <button id="restockPillBtn" class="pill-today" onclick="switchTab('laporan')">Isi Saldo</button>
+    </div>
+
+    <!-- One-Tap Restore Previous Data Strip (Appears automatically whenever undo history is available) -->
+    <div id="undoStrip" class="undo-strip">
+      <div class="undo-strip-info">
+        <strong>↩️ Kembali Data Sebelumnya</strong>
+        <span id="undoStripLabel">Pulihkan perubahan terakhir dalam 1 ketukan</span>
+      </div>
+      <button class="btn-undo-now" onclick="undoPreviousData()">Kembalikan</button>
     </div>
 
     <!-- TAB 1: BERANDA -->
     <div id="tab-beranda" class="tab-pane active">
-      <div class="metrics-grid">
-        <div class="glass metric-card">
-          <div class="metric-label">Saldo DANA / Wallet</div>
-          <div id="metricWallet" class="metric-value val-dana">Rp 0</div>
-        </div>
-        <div class="glass metric-card">
-          <div class="metric-label">Uang Laci Tunai</div>
-          <div id="metricCash" class="metric-value val-profit">Rp 0</div>
-        </div>
-        <div class="glass metric-card">
-          <div class="metric-label">Laba Admin (Hari Ini)</div>
-          <div id="metricProfitToday" class="metric-value val-profit">Rp 0</div>
-        </div>
-        <div class="glass metric-card">
-          <div class="metric-label">Omzet Top-Up (Hari Ini)</div>
-          <div id="metricOmzetToday" class="metric-value val-omzet">Rp 0</div>
-        </div>
-      </div>
-
-      <div class="glass card-section" style="padding:12px 14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+      <!-- Saldo Utama DANA Card -->
+      <div class="card balance-card">
+        <div class="balance-top">
           <div>
-            <div class="metric-label">Total Kasbon Aktif</div>
-            <div id="metricKasbon" class="metric-value val-kasbon">Rp 0</div>
+            <div class="balance-label">Saldo Utama DANA</div>
+            <div class="balance-sub">Semua tujuan transfer otomatis memotong saldo ini</div>
           </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-secondary" onclick="switchTab('kasir')">+ Top Up</button>
-            <button class="btn-secondary" style="border-color:rgba(167,139,250,0.45);color:#c4b5fd;" onclick="switchTab('ai')">✨ Chat AI</button>
+          <button class="btn-secondary" onclick="switchTab('laporan')">Edit</button>
+        </div>
+
+        <div id="metricWallet" class="balance-amount">Rp 0</div>
+
+        <div class="cash-drawer-bar">
+          <span class="cash-drawer-label">Tunai Laci:</span>
+          <div class="cash-drawer-right">
+            <span id="metricCash" class="pill-cash">Rp 0</span>
+            <button class="pill-backup-link" onclick="switchTab('laporan')">Data / Backup</button>
           </div>
         </div>
       </div>
 
-      <!-- Audit AI Otomatis -->
-      <div class="glass card-section">
-        <div class="section-title">
-          <span>🧠 Audit & Pengingat AI</span>
-          <button class="btn-secondary" onclick="generateClosingReportModal()">Tutup Toko</button>
+      <!-- 3-Column Metrics: Omzet Hari Ini, Untung Bersih, Total Kasbon -->
+      <div class="metrics-three">
+        <div class="card mini-metric">
+          <div class="mini-label">OMZET HARI INI</div>
+          <div id="metricOmzetToday" class="mini-val val-dark">Rp 0</div>
+        </div>
+        <div class="card mini-metric">
+          <div class="mini-label">UNTUNG BERSIH</div>
+          <div id="metricProfitToday" class="mini-val val-green">Rp 0</div>
+        </div>
+        <div class="card mini-metric">
+          <div class="mini-label">TOTAL KASBON</div>
+          <div id="metricKasbon" class="mini-val val-amber">Rp 0</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions-row">
+        <button class="btn-main-blue" onclick="switchTab('kasir')">+ Transaksi Top Up</button>
+        <button class="btn-outline-white" onclick="generateClosingReportModal()">📊 Tutup Toko</button>
+      </div>
+
+      <!-- Asisten AI Arkan Card -->
+      <div class="ai-card">
+        <div class="ai-card-header">
+          <span class="badge-ai-purple">✨ Asisten AI Arkan</span>
+          <button class="btn-ai-pill" onclick="switchTab('ai')">Catat Cepat AI →</button>
         </div>
         <div id="aiAuditBox"></div>
       </div>
 
       <!-- Aktivitas Terakhir -->
-      <div class="glass card-section">
+      <div class="card card-section">
         <div class="section-title">
-          <span>Transaksi Terakhir</span>
-          <button class="btn-secondary" onclick="switchTab('laporan')">Semua</button>
+          <span>AKTIVITAS TERAKHIR</span>
+          <button class="link-blue" onclick="switchTab('laporan')">Semua →</button>
         </div>
         <div id="recentTxList"></div>
       </div>
     </div>
 
-    <!-- TAB 2: KASIR TOP-UP -->
+    <!-- TAB 2: + TOP UP (KASIR) -->
     <div id="tab-kasir" class="tab-pane">
-      <div class="glass card-section">
-        <div class="section-title">
-          <span>Top-Up E-Wallet & Token</span>
-          <span style="font-size:0.7rem;color:#34d399;">Tanpa Tarik Tunai</span>
+      <div class="card card-section">
+        <div class="section-title-normal">
+          <span>Transaksi Top Up E-Wallet</span>
+          <span class="pill pill-lunas">Tanpa Tarik Tunai</span>
         </div>
 
         <form id="txForm" onsubmit="handleTxSubmit(event)">
@@ -661,7 +1153,7 @@
           </div>
 
           <div class="form-group">
-            <label for="nominal">Nominal Top-Up (Rp)</label>
+            <label for="nominal">Nominal Top Up (Rp)</label>
             <div class="nominal-row">
               <input type="number" id="nominal" placeholder="0" min="1000" step="500" oninput="autoCalcAdmin()" required />
               <button type="button" class="btn-000" onclick="appendThreeZeros()">+000</button>
@@ -684,7 +1176,7 @@
             <div class="form-group">
               <label for="paymentStatus">Status Bayar</label>
               <select id="paymentStatus">
-                <option value="LUNAS">Lunas (Tunai)</option>
+                <option value="LUNAS">Tunai (Lunas)</option>
                 <option value="KASBON">Kasbon (Hutang)</option>
               </select>
             </div>
@@ -701,12 +1193,12 @@
       </div>
     </div>
 
-    <!-- TAB 3: ASISTEN AI OFFLINE -->
+    <!-- TAB 3: AI PINTAR (ASISTEN AI) -->
     <div id="tab-ai" class="tab-pane">
-      <div class="glass card-section">
-        <div class="section-title">
+      <div class="card card-section">
+        <div class="section-title-normal">
           <span>✨ Asisten AI Arkan (Offline)</span>
-          <button class="btn-secondary" onclick="generateClosingReportModal()">Rekap Tutup Toko</button>
+          <button class="btn-ai-pill" onclick="generateClosingReportModal()">Rekap Tutup Toko</button>
         </div>
 
         <div id="aiFeed" class="ai-feed">
@@ -734,72 +1226,75 @@
 
     <!-- TAB 4: KASBON -->
     <div id="tab-kasbon" class="tab-pane">
-      <div class="glass card-section">
-        <div class="section-title">
+      <div class="card card-section">
+        <div class="section-title-normal">
           <span>Akumulasi Kasbon Pelanggan</span>
-          <span style="font-size:0.74rem;color:#fbbf24;">Cicil & Tagih WA</span>
+          <span class="pill pill-kasbon">Cicil & Tagih WA</span>
         </div>
         <div id="kasbonList"></div>
       </div>
     </div>
 
-    <!-- TAB 5: LAPORAN & BACKUP -->
+    <!-- TAB 5: LAPORAN -->
     <div id="tab-laporan" class="tab-pane">
-      <div class="glass card-section">
-        <div class="section-title"><span>Kelola Saldo Modal & Laci Tunai</span></div>
+      <div class="card card-section">
+        <div class="section-title-normal"><span>Kelola Saldo Utama & Tunai Laci</span></div>
         <div class="form-group">
-          <label for="restockAmount">Nominal Saldo DANA (Jadwal Kulakan Selasa & Jumat)</label>
+          <label for="restockAmount">Nominal Saldo DANA (Jadwal Rutin Selasa & Jumat)</label>
           <div class="nominal-row">
             <input type="number" id="restockAmount" placeholder="Nominal Rp" min="0" />
             <button type="button" class="btn-000" onclick="appendZerosTo('restockAmount')">+000</button>
           </div>
         </div>
-        <div class="two-col" style="margin-bottom:10px;">
-          <button type="button" class="btn-primary" onclick="addWalletBalance()">+ Tambah Saldo</button>
-          <button type="button" class="btn-secondary" onclick="setWalletBalance()">Set Saldo Wallet</button>
+        <div class="two-col" style="margin-bottom:11px;">
+          <button type="button" class="btn-primary" onclick="addWalletBalance()">+ Deposit Saldo</button>
+          <button type="button" class="btn-secondary" onclick="setWalletBalance()">Set Ulang Saldo</button>
         </div>
         <div class="form-group">
-          <label for="cashAdjustAmount">Atur Uang Laci Tunai (Opsional)</label>
+          <label for="cashAdjustAmount">Atur Tunai Laci (Opsional)</label>
           <div class="nominal-row">
             <input type="number" id="cashAdjustAmount" placeholder="Nominal Rp" min="0" />
             <button type="button" class="btn-000" onclick="appendZerosTo('cashAdjustAmount')">+000</button>
           </div>
         </div>
-        <button type="button" class="btn-secondary" style="width:100%;" onclick="setCashBalance()">Set Ulang Uang Laci Tunai</button>
+        <button type="button" class="btn-secondary" style="width:100%;" onclick="setCashBalance()">Set Ulang Tunai Laci</button>
       </div>
 
-      <div class="glass card-section">
-        <div class="section-title">
+      <div class="card card-section">
+        <div class="section-title-normal">
           <span>Riwayat & Rekap Keuangan</span>
           <select id="historyFilter" style="width:auto;padding:6px 9px;font-size:0.75rem;" onchange="renderAll()">
             <option value="ALL">Semua Waktu</option>
             <option value="TODAY">Hari Ini</option>
-            <option value="LUNAS">Lunas Saja</option>
+            <option value="LUNAS">Tunai / Lunas</option>
             <option value="KASBON">Kasbon Saja</option>
           </select>
         </div>
         <div class="form-group">
           <input type="text" id="historySearch" placeholder="Cari nama pelanggan / layanan..." oninput="renderAll()" />
         </div>
-        <div class="tx-item" style="margin-bottom:11px;">
-          <div class="tx-top">
+        <div class="tx-box">
+          <div class="tx-top" style="margin-bottom:5px;">
             <span class="tx-meta">Total Transaksi</span>
             <strong id="statTotalTx">0</strong>
           </div>
-          <div class="tx-top">
+          <div class="tx-top" style="margin-bottom:5px;">
             <span class="tx-meta">Total Omzet</span>
             <strong id="statAllOmzet">Rp 0</strong>
           </div>
-          <div class="tx-top" style="margin:0;">
-            <span class="tx-meta">Total Laba Admin</span>
-            <strong id="statAllProfit" style="color:#34d399;">Rp 0</strong>
+          <div class="tx-top">
+            <span class="tx-meta">Total Untung Bersih (Admin)</span>
+            <strong id="statAllProfit" style="color:var(--success-text);">Rp 0</strong>
           </div>
         </div>
         <div id="fullTxList"></div>
       </div>
 
-      <div class="glass card-section">
-        <div class="section-title"><span>Export CSV, Backup & Restore</span></div>
+      <div class="card card-section">
+        <div class="section-title-normal"><span>Pulihkan Cepat, Export & Backup</span></div>
+        <button type="button" id="laporanUndoBtn" class="btn-undo-full" onclick="undoPreviousData()" disabled>
+          ↩️ Kembalikan Data Sebelumnya (0 riwayat)
+        </button>
         <div class="two-col" style="margin-bottom:8px;">
           <button type="button" class="btn-primary" onclick="exportBackup()">Backup JSON</button>
           <button type="button" class="btn-secondary" onclick="exportCSV()">Export CSV</button>
@@ -814,12 +1309,12 @@
 
   <!-- Modal Cicil Kasbon -->
   <div id="cicilModal" class="modal-backdrop">
-    <div class="glass modal-box">
-      <div class="section-title">
+    <div class="modal-box">
+      <div class="section-title-normal">
         <span id="cicilCustomerTitle">Bayar / Cicil Kasbon</span>
-        <button class="btn-danger" onclick="closeCicilModal()">X</button>
+        <button class="btn-small-danger" onclick="closeCicilModal()">Tutup</button>
       </div>
-      <p id="cicilRemainingText" style="font-size:0.82rem;color:#fbbf24;margin-bottom:10px;"></p>
+      <p id="cicilRemainingText" style="font-size:0.83rem;color:var(--warning-text);font-weight:700;margin-bottom:10px;"></p>
       <div class="form-group">
         <label for="cicilAmount">Nominal Pembayaran (Rp)</label>
         <div class="nominal-row">
@@ -836,10 +1331,10 @@
 
   <!-- Modal Struk Digital & Tutup Toko -->
   <div id="textModal" class="modal-backdrop">
-    <div class="glass modal-box">
-      <div class="section-title">
+    <div class="modal-box">
+      <div class="section-title-normal">
         <span id="textModalTitle">Struk Digital</span>
-        <button class="btn-danger" onclick="closeTextModal()">X</button>
+        <button class="btn-small-danger" onclick="closeTextModal()">Tutup</button>
       </div>
       <div id="textModalContent" class="receipt-box"></div>
       <div class="two-col">
@@ -851,26 +1346,29 @@
 
   <!-- 5-Tab Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="beranda" onclick="switchTab('beranda')">
-      <span class="nav-icon">🏠</span>
-      <span>Beranda</span>
-    </button>
-    <button class="nav-btn" data-tab="kasir" onclick="switchTab('kasir')">
-      <span class="nav-icon">⚡</span>
-      <span>Kasir</span>
-    </button>
-    <button class="nav-btn" data-tab="ai" onclick="switchTab('ai')">
-      <span class="nav-icon">✨</span>
-      <span>Asisten AI</span>
-    </button>
-    <button class="nav-btn" data-tab="kasbon" onclick="switchTab('kasbon')">
-      <span class="nav-icon">📒</span>
-      <span>Kasbon</span>
-    </button>
-    <button class="nav-btn" data-tab="laporan" onclick="switchTab('laporan')">
-      <span class="nav-icon">📊</span>
-      <span>Laporan</span>
-    </button>
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="beranda" onclick="switchTab('beranda')">
+        <span class="nav-icon">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-btn" data-tab="kasir" onclick="switchTab('kasir')">
+        <span class="nav-icon">➕</span>
+        <span>+ Top Up</span>
+      </button>
+      <button class="nav-btn" data-tab="ai" onclick="switchTab('ai')">
+        <span class="nav-icon">✨</span>
+        <span>AI Pintar</span>
+      </button>
+      <button class="nav-btn" data-tab="kasbon" onclick="switchTab('kasbon')">
+        <span id="kasbonDot" class="kasbon-dot"></span>
+        <span class="nav-icon">📒</span>
+        <span>Kasbon</span>
+      </button>
+      <button class="nav-btn" data-tab="laporan" onclick="switchTab('laporan')">
+        <span class="nav-icon">📊</span>
+        <span>Laporan</span>
+      </button>
+    </div>
   </nav>
 
   <script>
@@ -884,15 +1382,18 @@
     const DB_VERSION = 1;
     const STORE_NAME = 'appdata';
     const LS_KEY = 'arkan_konter_v6_ai_backup';
+    const MAX_UNDO_STEPS = 12;
 
     let appState = {
       walletBalance: 0,
       cashBalance: 0,
-      transactions: []
+      transactions: [],
+      undoStack: []
     };
 
     let activeCicilCustomer = null;
     let activeCicilMax = 0;
+    let toastTimer = null;
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -909,6 +1410,15 @@
       });
     }
 
+    function normalizeState(rawState) {
+      return {
+        walletBalance: Number(rawState && rawState.walletBalance) || 0,
+        cashBalance: Number(rawState && rawState.cashBalance) || 0,
+        transactions: Array.isArray(rawState && rawState.transactions) ? rawState.transactions : [],
+        undoStack: Array.isArray(rawState && rawState.undoStack) ? rawState.undoStack : []
+      };
+    }
+
     async function loadState() {
       try {
         const db = await openDB();
@@ -916,21 +1426,21 @@
         const req = tx.objectStore(STORE_NAME).get('state');
         req.onsuccess = () => {
           if (req.result) {
-            appState = req.result;
+            appState = normalizeState(req.result);
           } else {
             const raw = localStorage.getItem(LS_KEY);
-            if (raw) appState = JSON.parse(raw);
+            if (raw) appState = normalizeState(JSON.parse(raw));
           }
           renderAll();
         };
         req.onerror = () => {
           const raw = localStorage.getItem(LS_KEY);
-          if (raw) appState = JSON.parse(raw);
+          if (raw) appState = normalizeState(JSON.parse(raw));
           renderAll();
         };
       } catch (e) {
         const raw = localStorage.getItem(LS_KEY);
-        if (raw) appState = JSON.parse(raw);
+        if (raw) appState = normalizeState(JSON.parse(raw));
         renderAll();
       }
     }
@@ -943,6 +1453,36 @@
         tx.objectStore(STORE_NAME).put(appState, 'state');
       } catch (e) {}
       renderAll();
+    }
+
+    // Save snapshot before any mutation so 1-tap Undo immediately reverts to previous data
+    function pushUndoSnapshot(actionLabel) {
+      if (!Array.isArray(appState.undoStack)) appState.undoStack = [];
+      const snapshot = {
+        label: actionLabel || 'Perubahan data',
+        savedAt: new Date().toISOString(),
+        walletBalance: appState.walletBalance,
+        cashBalance: appState.cashBalance,
+        transactions: JSON.parse(JSON.stringify(appState.transactions))
+      };
+      appState.undoStack.push(snapshot);
+      if (appState.undoStack.length > MAX_UNDO_STEPS) {
+        appState.undoStack.shift();
+      }
+    }
+
+    // One-Tap Immediate Undo: Restores previous data with a single tap
+    function undoPreviousData() {
+      if (!Array.isArray(appState.undoStack) || appState.undoStack.length === 0) {
+        showToast('Belum ada data sebelumnya untuk dikembalikan', false);
+        return;
+      }
+      const prev = appState.undoStack.pop();
+      appState.walletBalance = prev.walletBalance;
+      appState.cashBalance = prev.cashBalance;
+      appState.transactions = Array.isArray(prev.transactions) ? prev.transactions : [];
+      saveState();
+      showToast(`✅ Dikembalikan (${prev.label})`, appState.undoStack.length > 0);
     }
 
     // Tarif Admin Berjenjang: <20k: 3k, 20k-120k: 5k, 130k+: 10k, 300k+: 15k
@@ -994,11 +1534,17 @@
              d.getDate() === now.getDate();
     }
 
-    function showToast(msg) {
+    function showToast(msg, showUndoAction = false) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2100);
+      const txt = document.getElementById('toastText');
+      const btn = document.getElementById('toastUndoBtn');
+      txt.textContent = msg;
+      btn.style.display = showUndoAction ? 'inline-block' : 'none';
+      t.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.remove('show');
+      }, showUndoAction ? 4200 : 2200);
     }
 
     function switchTab(tabName) {
@@ -1006,6 +1552,7 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
       document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Deteksi Duplikasi Transaksi (<10 menit)
@@ -1041,6 +1588,7 @@
       if (editId) {
         const idx = appState.transactions.findIndex(t => t.id === editId);
         if (idx !== -1) {
+          pushUndoSnapshot(`Edit ${customer}`);
           const old = appState.transactions[idx];
           appState.walletBalance += old.nominal;
           appState.cashBalance -= old.paidAmount;
@@ -1058,9 +1606,10 @@
             status: newPaid >= totalBill ? 'LUNAS' : 'KASBON',
             paidAmount: newPaid
           };
-          showToast('Transaksi diperbarui!');
+          showToast('Transaksi diperbarui!', true);
         }
       } else {
+        pushUndoSnapshot(`Top Up ${customer} ${formatRp(nominal)}`);
         const paidAmount = status === 'LUNAS' ? totalBill : 0;
         appState.walletBalance -= nominal;
         appState.cashBalance += paidAmount;
@@ -1075,11 +1624,12 @@
           status,
           paidAmount
         });
-        showToast('Transaksi tersimpan!');
+        showToast('Transaksi tersimpan!', true);
       }
 
       resetTxForm();
       saveState();
+      switchTab('beranda');
     }
 
     function resetTxForm() {
@@ -1103,19 +1653,18 @@
       document.getElementById('submitBtn').textContent = 'Update Transaksi';
       document.getElementById('cancelEditBtn').style.display = 'block';
       switchTab('kasir');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function deleteTransaction(id) {
       const idx = appState.transactions.findIndex(t => t.id === id);
       if (idx === -1) return;
-      if (!confirm('Hapus transaksi ini? Saldo DANA & Kas akan dikembalikan otomatis.')) return;
       const tx = appState.transactions[idx];
+      pushUndoSnapshot(`Hapus ${tx.customer} ${formatRp(tx.nominal)}`);
       appState.walletBalance += tx.nominal;
       appState.cashBalance -= tx.paidAmount;
       appState.transactions.splice(idx, 1);
       saveState();
-      showToast('Transaksi dihapus');
+      showToast('Transaksi dihapus', true);
     }
 
     // ASISTEN AI OFFLINE PARSER
@@ -1160,6 +1709,14 @@
       const lines = raw.split(/\n|;/).map(l => l.trim()).filter(Boolean);
       const responses = [];
       let changed = false;
+      let snapshotSaved = false;
+
+      function ensureAiSnapshot() {
+        if (!snapshotSaved) {
+          pushUndoSnapshot('Input Asisten AI');
+          snapshotSaved = true;
+        }
+      }
 
       const providersMap = {
         'dana': 'DANA',
@@ -1189,16 +1746,16 @@
           }
           responses.push(
             `📊 Ringkasan Saat Ini:\n` +
-            `• Saldo Wallet: ${formatRp(appState.walletBalance)}\n` +
-            `• Uang Laci: ${formatRp(appState.cashBalance)}\n` +
+            `• Saldo Utama DANA: ${formatRp(appState.walletBalance)}\n` +
+            `• Tunai Laci: ${formatRp(appState.cashBalance)}\n` +
             `• Omzet Hari Ini: ${formatRp(omzetToday)}\n` +
-            `• Laba Admin Hari Ini: ${formatRp(profitToday)}\n` +
+            `• Untung Bersih Hari Ini: ${formatRp(profitToday)}\n` +
             `• Total Kasbon Aktif: ${formatRp(totalKasbon)}`
           );
           continue;
         }
 
-        // 1. Check Restock / Kulakan
+        // 1. Check Restock / Kulakan / Deposit
         if (/^(kulakan|deposit|isi\s*saldo|tambah\s*saldo)/.test(lower)) {
           const tokens = lower.split(/\s+/);
           let amt = null;
@@ -1207,6 +1764,7 @@
             if (parsed && parsed >= 1000) { amt = parsed; break; }
           }
           if (amt) {
+            ensureAiSnapshot();
             appState.walletBalance += amt;
             changed = true;
             responses.push(`✅ Saldo DANA ditambah ${formatRp(amt)}. Saldo sekarang: ${formatRp(appState.walletBalance)}.`);
@@ -1237,6 +1795,7 @@
             responses.push(`ℹ️ Pelanggan "${targetName}" tidak memiliki kasbon aktif.`);
             continue;
           }
+          ensureAiSnapshot();
           const payAmt = amt ? Math.min(amt, totalDebt) : totalDebt;
           allocateKasbonPayment(targetName, payAmt);
           changed = true;
@@ -1295,6 +1854,7 @@
           continue;
         }
 
+        ensureAiSnapshot();
         const adminFee = customAdmin !== null ? customAdmin : calculateTieredAdmin(nominal);
         const totalBill = nominal + adminFee;
         const paidAmount = status === 'LUNAS' ? totalBill : 0;
@@ -1313,10 +1873,13 @@
           paidAmount
         });
         changed = true;
-        responses.push(`✅ ${customer} • ${provider} ${formatRp(nominal)} (+Admin ${formatRp(adminFee)}) = ${formatRp(totalBill)} [${status}]${dupWarning}`);
+        responses.push(`✅ ${customer} • ${provider} ${formatRp(nominal)} (+Admin ${formatRp(adminFee)}) = ${formatRp(totalBill)} [${status === 'LUNAS' ? 'Tunai' : 'Kasbon'}]${dupWarning}`);
       }
 
-      if (changed) saveState();
+      if (changed) {
+        saveState();
+        showToast('Perintah AI diproses!', true);
+      }
       appendAiBubble(responses.join('\n'), 'ai');
     }
 
@@ -1372,10 +1935,11 @@
       let pay = Number(document.getElementById('cicilAmount').value) || 0;
       if (!activeCicilCustomer || pay <= 0) return;
       if (pay > activeCicilMax) pay = activeCicilMax;
+      pushUndoSnapshot(`Cicil kasbon ${activeCicilCustomer}`);
       allocateKasbonPayment(activeCicilCustomer, pay);
       closeCicilModal();
       saveState();
-      showToast('Pembayaran kasbon dicatat!');
+      showToast('Pembayaran kasbon dicatat!', true);
     }
 
     function openWhatsAppBill(customerName, debt) {
@@ -1403,7 +1967,7 @@
         `Admin    : ${formatRp(tx.adminFee)}`,
         '------------------------------',
         `TOTAL    : ${formatRp(total)}`,
-        `STATUS   : ${tx.status}`,
+        `STATUS   : ${tx.status === 'LUNAS' ? 'TUNAI (LUNAS)' : 'KASBON'}`,
         '==============================',
         'Terima kasih telah bertransaksi!'
       ].join('\n');
@@ -1428,12 +1992,12 @@
         '------------------------------',
         `• Transaksi Hari Ini : ${countToday} trx`,
         `• Omzet Hari Ini     : ${formatRp(omzetToday)}`,
-        `• Laba Bersih Admin  : ${formatRp(profitToday)}`,
-        `• Sisa Saldo Wallet  : ${formatRp(appState.walletBalance)}`,
-        `• Uang Laci Tunai    : ${formatRp(appState.cashBalance)}`,
+        `• Untung Bersih Admin: ${formatRp(profitToday)}`,
+        `• Saldo Utama DANA   : ${formatRp(appState.walletBalance)}`,
+        `• Tunai Laci         : ${formatRp(appState.cashBalance)}`,
         `• Total Kasbon Aktif : ${formatRp(totalKasbon)}`,
         '------------------------------',
-        'Catatan: Jadwal kulakan saldo setiap Selasa & Jumat.'
+        'Catatan: Jadwal rutin isi ulang setiap Selasa & Jumat.'
       ].join('\n');
       openTextModal('Laporan Tutup Toko (AI)', report);
     }
@@ -1451,7 +2015,7 @@
     function copyTextModal() {
       const txt = document.getElementById('textModalContent').textContent;
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(txt).then(() => showToast('Teks disalin!'));
+        navigator.clipboard.writeText(txt).then(() => showToast('Teks disalin!', false));
       }
     }
 
@@ -1464,33 +2028,41 @@
     function addWalletBalance() {
       const amt = Number(document.getElementById('restockAmount').value) || 0;
       if (amt <= 0) return;
+      pushUndoSnapshot(`Deposit ${formatRp(amt)}`);
       appState.walletBalance += amt;
       document.getElementById('restockAmount').value = '';
       saveState();
-      showToast('Saldo DANA ditambah!');
+      showToast('Deposit saldo DANA berhasil!', true);
     }
 
     function setWalletBalance() {
       const amt = Number(document.getElementById('restockAmount').value);
       if (isNaN(amt) || amt < 0) return;
+      pushUndoSnapshot(`Set Saldo ${formatRp(amt)}`);
       appState.walletBalance = amt;
       document.getElementById('restockAmount').value = '';
       saveState();
-      showToast('Saldo DANA diatur ulang!');
+      showToast('Saldo utama diatur ulang!', true);
     }
 
     function setCashBalance() {
       const amt = Number(document.getElementById('cashAdjustAmount').value);
       if (isNaN(amt) || amt < 0) return;
+      pushUndoSnapshot(`Set Tunai Laci ${formatRp(amt)}`);
       appState.cashBalance = amt;
       document.getElementById('cashAdjustAmount').value = '';
       saveState();
-      showToast('Uang laci diatur ulang!');
+      showToast('Tunai laci diatur ulang!', true);
     }
 
     // Backup, Restore & CSV
     function exportBackup() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const exportObj = {
+        walletBalance: appState.walletBalance,
+        cashBalance: appState.cashBalance,
+        transactions: appState.transactions
+      };
+      const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1530,9 +2102,12 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed.transactions)) {
-            appState = parsed;
+            pushUndoSnapshot('Restore Backup JSON');
+            appState.walletBalance = Number(parsed.walletBalance) || 0;
+            appState.cashBalance = Number(parsed.cashBalance) || 0;
+            appState.transactions = parsed.transactions;
             saveState();
-            showToast('Backup berhasil dipulihkan!');
+            showToast('Backup berhasil dipulihkan!', true);
           }
         } catch (err) {
           alert('File backup tidak valid.');
@@ -1549,47 +2124,74 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderTxCard(tx) {
+    function renderTxRow(tx, useBox = false) {
       const total = tx.nominal + tx.adminFee;
       const debt = Math.max(0, total - tx.paidAmount);
       const d = new Date(tx.dateISO);
-      const timeStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
+      const timeStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ', ' +
                       d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       const statusBadge = debt === 0
-        ? `<span class="pill pill-lunas">LUNAS</span>`
-        : `<span class="pill pill-kasbon">KASBON (Sisa ${formatRp(debt)})</span>`;
+        ? `<span class="pill pill-lunas">Tunai</span>`
+        : `<span class="pill pill-kasbon">Kasbon</span>`;
+
+      const subInfo = debt === 0
+        ? `${timeStr} • Potong Saldo Utama`
+        : `${timeStr} • Sisa ${formatRp(debt)}`;
 
       return `
-        <div class="tx-item">
+        <div class="${useBox ? 'tx-box' : 'tx-item'}">
           <div class="tx-top">
             <div>
-              <div class="tx-name">${escapeHtml(tx.customer)} • ${escapeHtml(tx.provider)}</div>
-              <div class="tx-meta">${timeStr} • Admin ${formatRp(tx.adminFee)}</div>
-              ${statusBadge}
+              <div class="tx-name">Top Up ${escapeHtml(tx.provider)} (${escapeHtml(tx.customer)}) ${statusBadge}</div>
+              <div class="tx-meta">${subInfo}</div>
             </div>
             <div class="tx-amount">
               <div>${formatRp(tx.nominal)}</div>
-              <div class="tx-meta">Total ${formatRp(total)}</div>
+              <div class="tx-admin-green">+Admin ${formatRp(tx.adminFee)}</div>
             </div>
           </div>
           <div class="tx-actions">
-            <button class="btn-secondary" style="padding:5px 9px;font-size:0.72rem;" onclick="openReceiptModal('${tx.id}')">Struk</button>
-            <button class="btn-edit" onclick="editTransaction('${tx.id}')">Edit</button>
-            <button class="btn-danger" onclick="deleteTransaction('${tx.id}')">Hapus</button>
+            <button class="btn-small-pill" onclick="openReceiptModal('${tx.id}')">Struk</button>
+            <button class="btn-small-pill" onclick="editTransaction('${tx.id}')">Edit</button>
+            <button class="btn-small-danger" onclick="deleteTransaction('${tx.id}')">Hapus</button>
           </div>
         </div>
       `;
     }
 
     function renderAll() {
-      const day = new Date().getDay();
-      const banner = document.getElementById('restockBanner');
-      if (day === 2 || day === 5) {
-        banner.classList.add('today-active');
-        document.getElementById('restockTitle').textContent = '🔥 HARI INI JADWAL KULAKAN SALDO!';
-        document.getElementById('restockSub').textContent = 'Hari Selasa/Jumat: isi ulang saldo DANA & tagih kasbon lama.';
+      const now = new Date();
+      document.getElementById('headerDateText').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      // Update One-Tap Undo controls across Header, Beranda Strip, and Laporan
+      const undoCount = Array.isArray(appState.undoStack) ? appState.undoStack.length : 0;
+      const headerUndoBtn = document.getElementById('headerUndoBtn');
+      const undoStrip = document.getElementById('undoStrip');
+      const undoStripLabel = document.getElementById('undoStripLabel');
+      const laporanUndoBtn = document.getElementById('laporanUndoBtn');
+
+      if (undoCount > 0) {
+        const lastSnap = appState.undoStack[undoCount - 1];
+        headerUndoBtn.disabled = false;
+        headerUndoBtn.textContent = `↩️ Undo (${undoCount})`;
+        undoStrip.classList.add('visible');
+        undoStripLabel.textContent = `Aksi terakhir: ${lastSnap.label}`;
+        laporanUndoBtn.disabled = false;
+        laporanUndoBtn.textContent = `↩️ Kembalikan Data Sebelumnya (${lastSnap.label})`;
+      } else {
+        headerUndoBtn.disabled = true;
+        headerUndoBtn.textContent = '↩️ Undo';
+        undoStrip.classList.remove('visible');
+        laporanUndoBtn.disabled = true;
+        laporanUndoBtn.textContent = '↩️ Kembalikan Data Sebelumnya (Belum ada riwayat)';
       }
 
+      const day = now.getDay();
       let omzetToday = 0, profitToday = 0, allOmzet = 0, allProfit = 0, totalKasbon = 0;
       const kasbonMap = {};
       const customerSet = new Set();
@@ -1613,6 +2215,20 @@
         }
       }
 
+      const kasbonCount = Object.keys(kasbonMap).length;
+      document.getElementById('kasbonDot').style.display = kasbonCount > 0 ? 'block' : 'none';
+
+      // Restock banner dynamic subtitle & pill
+      document.getElementById('restockSub').textContent = kasbonCount > 0
+        ? `Ada ${kasbonCount} pelanggan kasbon aktif (${formatRp(totalKasbon)})`
+        : 'Tidak ada kasbon aktif • Cek saldo sebelum jam ramai';
+
+      if (day === 2 || day === 5) {
+        document.getElementById('restockPillBtn').textContent = 'Hari Ini!';
+      } else {
+        document.getElementById('restockPillBtn').textContent = 'Isi Saldo';
+      }
+
       // Customer datalist autocomplete
       document.getElementById('customerSuggestions').innerHTML = Array.from(customerSet)
         .map(name => `<option value="${escapeHtml(name)}"></option>`)
@@ -1628,28 +2244,47 @@
       document.getElementById('statAllOmzet').textContent = formatRp(allOmzet);
       document.getElementById('statAllProfit').textContent = formatRp(allProfit);
 
-      // AI Audit Box
-      const alerts = [];
-      if (appState.walletBalance < 100000) {
-        alerts.push(`⚠️ Saldo Wallet menipis (${formatRp(appState.walletBalance)}). Siapkan kulakan Selasa/Jumat.`);
-      }
-      if (totalKasbon > 0) {
-        alerts.push(`📒 Ada ${Object.keys(kasbonMap).length} pelanggan kasbon (Total ${formatRp(totalKasbon)}).`);
-      }
-      if (day === 1 || day === 4) {
-        alerts.push(`⏰ Besok jadwal kulakan (${day === 1 ? 'Selasa' : 'Jumat'}). Cek tagihan kasbon di tab Kasbon.`);
-      }
-      document.getElementById('aiAuditBox').innerHTML = alerts.length
-        ? alerts.map(a => `<div class="audit-alert">${a}</div>`).join('')
-        : '<div class="tx-meta">✅ Semua aman! Saldo cukup dan tidak ada anomali transaksi.</div>';
+      // AI Audit Card (Beranda)
+      const kasbonSorted = Object.values(kasbonMap).sort((a, b) => b.debt - a.debt);
+      const aiCards = [];
 
-      // Recent list
+      if (appState.walletBalance < omzetToday || appState.walletBalance < 150000) {
+        aiCards.push(`
+          <div class="ai-insight-item">
+            <div><strong>Pengingat Modal:</strong> Saldo Utama (${formatRp(appState.walletBalance)}) perlu disiapkan untuk transaksi berikutnya.</div>
+            <button class="btn-ai-mini" onclick="switchTab('laporan')">+ Deposit</button>
+          </div>
+        `);
+      }
+
+      if (kasbonSorted.length > 0) {
+        const top = kasbonSorted[0];
+        const encTop = encodeURIComponent(top.customer);
+        aiCards.push(`
+          <div class="ai-insight-item">
+            <div><strong>Tagih Kasbon Terbesar:</strong> ${escapeHtml(top.customer)} punya ${top.count} catatan kasbon senilai ${formatRp(top.debt)}.</div>
+            <button class="btn-ai-mini" onclick="openWhatsAppBill(decodeURIComponent('${encTop}'), ${top.debt})">Salin WA</button>
+          </div>
+        `);
+      }
+
+      if (aiCards.length === 0) {
+        aiCards.push(`
+          <div class="ai-insight-item">
+            <div><strong>Status Aman:</strong> Saldo Utama mencukupi dan belum ada tagihan kasbon menunggak.</div>
+            <button class="btn-ai-mini" onclick="switchTab('ai')">Chat AI</button>
+          </div>
+        `);
+      }
+      document.getElementById('aiAuditBox').innerHTML = aiCards.join('');
+
+      // Recent list (Beranda)
       const recent = appState.transactions.slice(0, 4);
       document.getElementById('recentTxList').innerHTML = recent.length
-        ? recent.map(renderTxCard).join('')
-        : '<div class="empty-state">Belum ada transaksi top-up hari ini.</div>';
+        ? recent.map(tx => renderTxRow(tx, false)).join('')
+        : '<div class="empty-state">Belum ada aktivitas transaksi hari ini.</div>';
 
-      // Full history with filter + search
+      // Full history with filter + search (Laporan)
       const filter = document.getElementById('historyFilter').value;
       const query = (document.getElementById('historySearch').value || '').toLowerCase().trim();
       const filtered = appState.transactions.filter(tx => {
@@ -1661,26 +2296,25 @@
         return true;
       });
       document.getElementById('fullTxList').innerHTML = filtered.length
-        ? filtered.map(renderTxCard).join('')
+        ? filtered.map(tx => renderTxRow(tx, true)).join('')
         : '<div class="empty-state">Tidak ada transaksi yang cocok.</div>';
 
-      // Kasbon list
-      const kasbonItems = Object.values(kasbonMap).sort((a, b) => b.debt - a.debt);
-      document.getElementById('kasbonList').innerHTML = kasbonItems.length
-        ? kasbonItems.map(item => {
+      // Kasbon list (Kasbon)
+      document.getElementById('kasbonList').innerHTML = kasbonSorted.length
+        ? kasbonSorted.map(item => {
             const encodedName = encodeURIComponent(item.customer);
             return `
-              <div class="tx-item">
+              <div class="tx-box">
                 <div class="tx-top">
                   <div>
-                    <div class="tx-name">${escapeHtml(item.customer)}</div>
-                    <div class="tx-meta">${item.count} transaksi belum lunas</div>
+                    <div class="tx-name">${escapeHtml(item.customer)} <span class="pill pill-info">${item.count} transaksi</span></div>
+                    <div class="tx-meta">Total belum lunas</div>
                   </div>
-                  <div class="tx-amount val-kasbon">${formatRp(item.debt)}</div>
+                  <div class="tx-amount val-amber">${formatRp(item.debt)}</div>
                 </div>
                 <div class="tx-actions">
                   <button class="btn-wa" onclick="openWhatsAppBill(decodeURIComponent('${encodedName}'), ${item.debt})">Tagih WA</button>
-                  <button class="btn-primary" style="width:auto;padding:7px 12px;font-size:0.75rem;"
+                  <button class="btn-primary" style="width:auto;padding:6px 12px;font-size:0.75rem;"
                     onclick="openCicilModal(decodeURIComponent('${encodedName}'), ${item.debt})">
                     Bayar / Cicil
                   </button>
@@ -1688,7 +2322,7 @@
               </div>
             `;
           }).join('')
-        : '<div class="empty-state">Aman! Tidak ada pelanggan yang kasbon.</div>';
+        : '<div class="empty-state">Aman! Tidak ada pelanggan kasbon aktif.</div>';
     }
 
     loadState();
