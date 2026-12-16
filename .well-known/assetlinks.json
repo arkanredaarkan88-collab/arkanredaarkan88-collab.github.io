@@ -3,6 +3,7 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.arkanredaarkan88_collab.twa",
-        "sha256_cert_fingerprints": ["49:8B:82:41:BC:55:04:17:78:32:51:F6:04:2F:41:D0:B3:41:29:64:96:A4:6A:B6:91:A2:2F:7F:68:F3:57:AB"]
+        "sha256_cert_fingerprints": ["AD:06:37:A2:A6:62:90:95:F4:45:3F:32:D6:B7:73:E6:98:82:9F:13:E0:F8:11:6B:D4:B5:A5:B4:64:40:2D:20"]
       }
     }]
+
